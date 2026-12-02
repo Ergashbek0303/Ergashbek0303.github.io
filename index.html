@@ -245,8 +245,8 @@ en:{h_title:"How hand scrolling works",d_up:"Fast flick <b>up</b> → page scrol
   ["ESP32 Smart Scale","IoT scale: a load cell weighs fresh products, the web interface prices them by the kilo and keeps a running cart."]],
  on_gh:"on GitHub",priv1:"Private client repository, demo on request",priv2:"VoiceInsight AI project",
  g_btn:"Scroll with hand",g_stop:"Stop hand scroll",g_load:"Loading…",g_close:"Close",g_start:"Starting camera…",
- g_hint:"Keep your open hand in view. Flick it up quickly to scroll down, flick it down quickly to scroll up, like pushing the page. Slow moves are ignored; a fist stops.",
- g_fist:["Fist","paused"],g_up:["Fast up","scrolling down"],g_down:["Fast down","scrolling up"],g_mid:["Slow move","ignored"],
+ g_hint:"Drag the page with your fingertips, like a touchscreen: move them up quickly to scroll down, down quickly to scroll up. Slow moves are ignored; a fist stops.",
+ g_fist:["Fist","paused"],g_up:["Fingers up","dragging page down"],g_down:["Fingers down","dragging page up"],g_mid:["Slow move","ignored"],
  g_nocam:"This page cannot use the camera here. Open the site on its own web address in Chrome to use hand scrolling.",
  g_blocked:"Camera access was blocked. The claude.ai preview does not allow cameras: open the site on its own web address and allow the camera.",
  g_fail:"Could not start the camera on this device.",g_model:"The hand-tracking model could not load here. It works when the site is opened on its own web address."},
@@ -269,8 +269,8 @@ uz:{h_title:"Qo‘l bilan aylantirish qanday ishlaydi",d_up:"Tez <b>yuqoriga</b>
   ["ESP32 aqlli tarozi","IoT tarozi: sensor yangi mahsulotlarni tortadi, veb-interfeys kilogramm narxi bo‘yicha hisoblab, savatni yuritadi."]],
  on_gh:"GitHub’da",priv1:"Mijozning yopiq repozitoriyasi, demo so‘rov bo‘yicha",priv2:"VoiceInsight AI loyihasi",
  g_btn:"Qo‘l bilan aylantirish",g_stop:"To‘xtatish",g_load:"Yuklanmoqda…",g_close:"Yopish",g_start:"Kamera yoqilmoqda…",
- g_hint:"Ochiq kaftingizni kamerada ushlang. Tez yuqoriga silkitsangiz sahifa pastga, tez pastga silkitsangiz yuqoriga aylanadi. Sekin harakat hisobga olinmaydi, musht to‘xtatadi.",
- g_fist:["Musht","to‘xtatildi"],g_up:["Tez yuqoriga","pastga aylanmoqda"],g_down:["Tez pastga","yuqoriga aylanmoqda"],g_mid:["Sekin harakat","hisobga olinmadi"],
+ g_hint:"Sahifani sensorli ekrandagidek barmoq uchlari bilan suring: tez yuqoriga — pastga, tez pastga — yuqoriga aylanadi. Sekin harakat hisobga olinmaydi, musht to‘xtatadi.",
+ g_fist:["Musht","to‘xtatildi"],g_up:["Barmoqlar yuqoriga","sahifa pastga"],g_down:["Barmoqlar pastga","sahifa yuqoriga"],g_mid:["Sekin harakat","hisobga olinmadi"],
  g_nocam:"Bu sahifa bu yerda kamerani ishlata olmaydi. Qo‘l bilan aylantirish uchun saytni o‘z manzilida Chrome’da oching.",
  g_blocked:"Kameraga ruxsat berilmadi. claude.ai ko‘rinishi kamerani ruxsat etmaydi: saytni o‘z manzilida ochib, kameraga ruxsat bering.",
  g_fail:"Bu qurilmada kamerani yoqib bo‘lmadi.",g_model:"Qo‘lni kuzatish modeli bu yerda yuklanmadi. Sayt o‘z manzilida ochilganda ishlaydi."},
@@ -293,8 +293,8 @@ ru:{h_title:"Как листать рукой",d_up:"Быстрый взмах <
   ["Умные весы на ESP32","IoT-весы: датчик взвешивает свежие продукты, веб-интерфейс считает цену за килограмм и ведёт корзину."]],
  on_gh:"на GitHub",priv1:"Закрытый репозиторий клиента, демо по запросу",priv2:"Проект VoiceInsight AI",
  g_btn:"Листать рукой",g_stop:"Остановить",g_load:"Загрузка…",g_close:"Закрыть",g_start:"Включаю камеру…",
- g_hint:"Держите открытую ладонь в кадре. Быстрый взмах вверх листает вниз, быстрый взмах вниз листает вверх, как будто толкаете страницу. Медленные движения не учитываются, кулак останавливает.",
- g_fist:["Кулак","пауза"],g_up:["Быстро вверх","листаю вниз"],g_down:["Быстро вниз","листаю вверх"],g_mid:["Медленно","не учитывается"],
+ g_hint:"Тяните страницу кончиками пальцев, как на сенсорном экране: быстро вверх — листает вниз, быстро вниз — вверх. Медленные движения не учитываются, кулак останавливает.",
+ g_fist:["Кулак","пауза"],g_up:["Пальцы вверх","тяну страницу вниз"],g_down:["Пальцы вниз","тяну страницу вверх"],g_mid:["Медленно","не учитывается"],
  g_nocam:"Здесь страница не может использовать камеру. Откройте сайт по его собственному адресу в Chrome.",
  g_blocked:"Доступ к камере заблокирован. Предпросмотр claude.ai не разрешает камеру: откройте сайт по его адресу и разрешите камеру.",
  g_fail:"Не удалось включить камеру на этом устройстве.",g_model:"Модель отслеживания руки здесь не загрузилась. Она работает, когда сайт открыт по своему адресу."}
@@ -453,29 +453,37 @@ const label=()=>t('g_btn');
 const stop=()=>{hideHelp();running=false;cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;box.classList.remove('on');btn.setAttribute('aria-pressed','false');btn.textContent=label()};
 const up=h=>[[8,6],[12,10],[16,14],[20,18]].filter(([a,b])=>h[a].y<h[b].y).length;
 const hint=()=>t('g_hint');const mm=(k)=>{const [a,b]=t(k);msg.innerHTML='<b>'+a+'</b>: '+b};
-/* speed-based flicks: a fast move up or down scrolls that way; the slower return stroke is ignored */
-let prevY=null,prevT=0,vy=0,vel=0,lockDir=0,lockUntil=0;
-const TH=1.1,K=26,FRICTION=.9;
+/* touch-style drag: the page follows the fingertips like a finger dragging a table on a touchscreen.
+   Only the five fingertip points (4, 8, 12, 16, 20) are tracked; the page moves only while at least one
+   fingertip moves faster than the threshold, so slow moves (bringing the hand back) are ignored. */
+const TIPS=[4,8,12,16,20],TH=.55,GAIN=2.2,FRICTION=.92;
+let prev=null,prevT=0,vel=0,lockDir=0,lockUntil=0;
 const loop=()=>{
  if(!running)return;
  const now=performance.now();
  if(vid.readyState>=2&&vid.currentTime!==lastT){
   lastT=vid.currentTime;const r=lm.detectForVideo(vid,now);
   const ctx=hc.getContext('2d');hc.width=vid.videoWidth;hc.height=vid.videoHeight;ctx.clearRect(0,0,hc.width,hc.height);
-  if(r.landmarks&&r.landmarks.length){const h=r.landmarks[0],n=up(h),y=(h[0].y+h[9].y)/2;
-   ctx.fillStyle='#e8251a';for(const q of h){ctx.beginPath();ctx.arc(q.x*hc.width,q.y*hc.height,4,0,7);ctx.fill()}
-   if(prevY!==null){const dt=Math.max(.016,(now-prevT)/1000);vy=vy*.5+((y-prevY)/dt)*.5}
-   prevY=y;prevT=now;
-   meter.style.width=Math.min(100,Math.abs(vy)/TH*50)+'%';meter.style.background=Math.abs(vy)>TH?'#e8251a':'#5b656e';
+  if(r.landmarks&&r.landmarks.length){const h=r.landmarks[0],n=up(h);
+   const tips=TIPS.map(i=>h[i]);
+   for(const q of tips){ctx.fillStyle='#e8251a';ctx.beginPath();ctx.arc(q.x*hc.width,q.y*hc.height,6,0,7);ctx.fill()}
+   let best=0,bestDy=0,bi=-1;
+   if(prev){const dt=Math.max(.016,(now-prevT)/1000);
+    tips.forEach((q,i)=>{const dy=q.y-prev[i],v=dy/dt;if(Math.abs(v)>Math.abs(best)){best=v;bestDy=dy;bi=i}})}
+   prev=tips.map(q=>q.y);prevT=now;
+   meter.style.width=Math.min(100,Math.abs(best)/TH*50)+'%';
+   const over=Math.abs(best)>TH;meter.style.background=over?'#e8251a':'#5b656e';
+   if(bi>=0&&over){const q=tips[bi];ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(q.x*hc.width,q.y*hc.height,10,0,7);ctx.stroke()}
    if(n<=1){vel=0;mm('g_fist')}
-   else{
-    const dir=vy<-TH?-1:vy>TH?1:0;
-    if(dir&&!(dir===-lockDir&&now<lockUntil)){
-     vel-=dir*K*Math.min(3,Math.abs(vy)/TH)*.5;vel=Math.max(-90,Math.min(90,vel));
-     lockDir=dir;lockUntil=now+600;
-     mm(dir<0?'g_up':'g_down')}
-    else if(!dir&&Math.abs(vel)<1)mm('g_mid')}
-  }else{prevY=null;vy=0;msg.textContent=hint()}}
+   else if(over){
+    const dir=Math.sign(best);
+    if(!(dir===-lockDir&&now<lockUntil)){
+     const px=-bestDy*innerHeight*GAIN;           // finger up -> page moves up -> scroll down
+     window.scrollBy(0,px);vel=px*.6;
+     lockDir=dir;lockUntil=now+250;
+     mm(dir<0?'g_up':'g_down')}}
+   else if(Math.abs(vel)<1)mm('g_mid');
+  }else{prev=null;meter.style.width='0%';msg.textContent=hint()}}
  if(Math.abs(vel)>.5){window.scrollBy(0,vel);vel*=FRICTION}else vel=0;
  raf=requestAnimationFrame(loop)};
 const start=async()=>{
@@ -488,7 +496,7 @@ const start=async()=>{
   lm=await v.HandLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',delegate:'GPU'},runningMode:'VIDEO',numHands:1})}}
  catch(e){stream.getTracks().forEach(t=>t.stop());stream=null;btn.textContent=label();hideHelp();say(t('g_model'));return}
  vid.srcObject=stream;await vid.play();
- running=true;prevY=null;vel=0;box.classList.add('on');btn.setAttribute('aria-pressed','true');btn.textContent=t('g_stop');msg.textContent=hint();loop()};
+ running=true;prev=null;vel=0;box.classList.add('on');btn.setAttribute('aria-pressed','true');btn.textContent=t('g_stop');msg.textContent=hint();loop()};
 btn.addEventListener('click',()=>running?stop():start());
 addEventListener('langchange',()=>{btn.textContent=running?t('g_stop'):label()});
 }
