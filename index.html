@@ -104,13 +104,6 @@ footer p{color:#c9d1d8;max-width:60ch}
 #cam .spd i{display:block;height:100%;width:0;background:#5b656e;transition:width .08s}
 #cam .msg{padding:8px 10px;font-size:13px;line-height:1.35}
 #cam .msg b{color:var(--red)}
-#ghelp{position:fixed;right:16px;bottom:236px;z-index:41;width:min(320px,calc(100vw - 32px));background:#0b0d0f;border:1px solid var(--red);border-radius:12px;padding:16px 18px;box-shadow:0 0 30px -8px rgba(232,37,26,.6);display:none}
-#ghelp.on{display:block}
-#ghelp h3{font:600 16px 'Chakra Petch',sans-serif;color:var(--hot);margin:0 0 10px;letter-spacing:0}
-#ghelp ol{margin:0 0 12px;padding-left:20px;font-size:14px;line-height:1.45}
-#ghelp li{margin-bottom:6px}
-#ghelp li b{color:var(--ink)}
-@media(max-width:520px){#ghelp{bottom:auto;top:70px}}
 #gnote{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:41;max-width:min(92vw,520px);background:#0b0d0f;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;display:none}
 #gnote.on{display:block}
 @keyframes blink{50%{opacity:.25}}
@@ -153,7 +146,6 @@ footer p{color:#c9d1d8;max-width:60ch}
   <button class="gbtn" id="gbtn" type="button" aria-pressed="false" data-i="g_btn"></button>
 </div></nav>
 <div id="cam" aria-live="polite"><div class="view"><video id="vid" playsinline muted></video><canvas id="hc"></canvas><div class="spd"><i id="spd"></i></div></div><div class="msg" id="gmsg" data-i="g_start"></div></div>
-<div id="ghelp" role="dialog" aria-labelledby="ghh"><h3 id="ghh" data-i="h_title"></h3><ol><li data-i="h1"></li><li data-i="h2"></li><li data-i="h3"></li><li data-i="h4"></li><li data-i="h5"></li></ol><button class="gbtn" id="hok" type="button" data-i="h_ok"></button></div>
 <div id="gnote" role="status"><span id="gtext"></span><br><button class="gbtn" id="gclose" type="button" style="margin-top:8px" data-i="g_close"></button></div>
 
 <section id="story" data-ia="story">
@@ -206,7 +198,7 @@ footer p{color:#c9d1d8;max-width:60ch}
 <script>
 /* translations: English, Uzbek (Latin), Russian */
 window.I18N={
-en:{h_title:"How hand scrolling works",h1:"Keep your open hand in the camera view, about 40–60 cm from the screen.",h2:"Flick your hand UP quickly: the page scrolls DOWN.",h3:"Flick your hand DOWN quickly: the page scrolls UP.",h4:"Slow moves are ignored, so you can bring your hand back calmly. The red speed bar shows when a flick counts.",h5:"Make a fist to stop. Click the button in the top bar to turn the camera off.",h_ok:"Got it",nav_scan:"Alomat scan",nav_proj:"Projects",nav_contact:"Contact",name:"Ergashbek Baxtiyorov",tag:"AI/ML Engineer · builder of Alomat, a voice AI for Uzbek",
+en:{nav_scan:"Alomat scan",nav_proj:"Projects",nav_contact:"Contact",name:"Ergashbek Baxtiyorov",tag:"AI/ML Engineer · builder of Alomat, a voice AI for Uzbek",
  story:"Alomat scans Ergashbek's profile",alt:"Portrait of Ergashbek Baxtiyorov",tid:"Target: Ergashbek Baxtiyorov · identity confirmed",vin:"Voice input",q:"“Alomat, scan this person”",ok:"Wake word detected. Starting profile scan.",
  dn:"Scan complete · scroll on for projects",cue:"Scroll to call Alomat",st:["offline","listening","scanning","scan complete"],
  h_proj:"Projects Alomat found",h_contact:"Let's build a voice for your product",p_contact:"Looking for an engineer for LLM agents, speech AI or an AI backend? Write to me and I'll reply within a day.",
@@ -225,12 +217,12 @@ en:{h_title:"How hand scrolling works",h1:"Keep your open hand in the camera vie
   ["ESP32 Smart Scale","IoT scale: a load cell weighs fresh products, the web interface prices them by the kilo and keeps a running cart."]],
  on_gh:"on GitHub",priv1:"Private client repository, demo on request",priv2:"VoiceInsight AI project",
  g_btn:"Scroll with hand",g_stop:"Stop hand scroll",g_load:"Loading…",g_close:"Close",g_start:"Starting camera…",
- g_hint:"Keep your open hand in view. Flick it up quickly to scroll down, flick it down quickly to scroll up, like pushing the page. Slow moves are ignored; a fist stops.",
- g_fist:["Fist","paused"],g_up:["Fast up","scrolling down"],g_down:["Fast down","scrolling up"],g_mid:["Slow move","ignored"],
+ g_hint:"Keep your open hand in view. Flick it up quickly to scroll up, flick it down quickly to scroll down. Slow moves are ignored; a fist stops.",
+ g_fist:["Fist","paused"],g_up:["Fast up","scrolling up"],g_down:["Fast down","scrolling down"],g_mid:["Slow move","ignored"],
  g_nocam:"This page cannot use the camera here. Open the site on its own web address in Chrome to use hand scrolling.",
  g_blocked:"Camera access was blocked. The claude.ai preview does not allow cameras: open the site on its own web address and allow the camera.",
  g_fail:"Could not start the camera on this device.",g_model:"The hand-tracking model could not load here. It works when the site is opened on its own web address."},
-uz:{h_title:"Qo‘l bilan aylantirish qanday ishlaydi",h1:"Ochiq kaftingizni kamerada, ekrandan 40–60 sm uzoqlikda ushlang.",h2:"Qo‘lingizni tez YUQORIGA silkiting: sahifa PASTGA aylanadi.",h3:"Qo‘lingizni tez PASTGA silkiting: sahifa YUQORIGA aylanadi.",h4:"Sekin harakatlar hisobga olinmaydi, qo‘lni bemalol qaytaring. Qizil tezlik chizig‘i harakat hisoblanganini ko‘rsatadi.",h5:"To‘xtatish uchun musht qiling. Kamerani o‘chirish uchun yuqoridagi tugmani bosing.",h_ok:"Tushunarli",nav_scan:"Alomat skaneri",nav_proj:"Loyihalar",nav_contact:"Aloqa",name:"Ergashbek Baxtiyorov",tag:"AI/ML muhandisi · o‘zbek tili uchun ovozli AI — Alomat yaratuvchisi",
+uz:{nav_scan:"Alomat skaneri",nav_proj:"Loyihalar",nav_contact:"Aloqa",name:"Ergashbek Baxtiyorov",tag:"AI/ML muhandisi · o‘zbek tili uchun ovozli AI — Alomat yaratuvchisi",
  story:"Alomat Ergashbekning profilini skanerlaydi",alt:"Ergashbek Baxtiyorov portreti",tid:"Nishon: Ergashbek Baxtiyorov · shaxs tasdiqlandi",vin:"Ovozli buyruq",q:"“Alomat, bu odamni skanerla”",ok:"Uyg‘otish so‘zi aniqlandi. Profil skaneri boshlanmoqda.",
  dn:"Skaner tugadi · loyihalar uchun pastga suring",cue:"Alomatni chaqirish uchun pastga suring",st:["o‘chiq","tinglamoqda","skanerlamoqda","skaner tugadi"],
  h_proj:"Alomat topgan loyihalar",h_contact:"Mahsulotingizga ovoz beraylik",p_contact:"LLM agentlar, nutq AI yoki AI backend bo‘yicha muhandis kerakmi? Yozing, bir kun ichida javob beraman.",
@@ -249,12 +241,12 @@ uz:{h_title:"Qo‘l bilan aylantirish qanday ishlaydi",h1:"Ochiq kaftingizni kam
   ["ESP32 aqlli tarozi","IoT tarozi: sensor yangi mahsulotlarni tortadi, veb-interfeys kilogramm narxi bo‘yicha hisoblab, savatni yuritadi."]],
  on_gh:"GitHub’da",priv1:"Mijozning yopiq repozitoriyasi, demo so‘rov bo‘yicha",priv2:"VoiceInsight AI loyihasi",
  g_btn:"Qo‘l bilan aylantirish",g_stop:"To‘xtatish",g_load:"Yuklanmoqda…",g_close:"Yopish",g_start:"Kamera yoqilmoqda…",
- g_hint:"Ochiq kaftingizni kamerada ushlang. Tez yuqoriga silkitsangiz sahifa pastga, tez pastga silkitsangiz yuqoriga aylanadi. Sekin harakat hisobga olinmaydi, musht to‘xtatadi.",
- g_fist:["Musht","to‘xtatildi"],g_up:["Tez yuqoriga","pastga aylanmoqda"],g_down:["Tez pastga","yuqoriga aylanmoqda"],g_mid:["Sekin harakat","hisobga olinmadi"],
+ g_hint:"Ochiq kaftingizni kamerada ushlang. Tez yuqoriga silkitsangiz yuqoriga, tez pastga silkitsangiz pastga aylanadi. Sekin harakat hisobga olinmaydi, musht to‘xtatadi.",
+ g_fist:["Musht","to‘xtatildi"],g_up:["Tez yuqoriga","yuqoriga aylanmoqda"],g_down:["Tez pastga","pastga aylanmoqda"],g_mid:["Sekin harakat","hisobga olinmadi"],
  g_nocam:"Bu sahifa bu yerda kamerani ishlata olmaydi. Qo‘l bilan aylantirish uchun saytni o‘z manzilida Chrome’da oching.",
  g_blocked:"Kameraga ruxsat berilmadi. claude.ai ko‘rinishi kamerani ruxsat etmaydi: saytni o‘z manzilida ochib, kameraga ruxsat bering.",
  g_fail:"Bu qurilmada kamerani yoqib bo‘lmadi.",g_model:"Qo‘lni kuzatish modeli bu yerda yuklanmadi. Sayt o‘z manzilida ochilganda ishlaydi."},
-ru:{h_title:"Как листать рукой",h1:"Держите открытую ладонь в кадре, примерно в 40–60 см от экрана.",h2:"Быстро взмахните рукой ВВЕРХ: страница листается ВНИЗ.",h3:"Быстро взмахните рукой ВНИЗ: страница листается ВВЕРХ.",h4:"Медленные движения не учитываются, руку можно спокойно вернуть. Красная полоска скорости показывает, что взмах засчитан.",h5:"Сожмите кулак, чтобы остановить. Чтобы выключить камеру, нажмите кнопку вверху.",h_ok:"Понятно",nav_scan:"Скан Alomat",nav_proj:"Проекты",nav_contact:"Контакты",name:"Эргашбек Бахтиёров",tag:"AI/ML-инженер · создатель Alomat, голосового ИИ для узбекского языка",
+ru:{nav_scan:"Скан Alomat",nav_proj:"Проекты",nav_contact:"Контакты",name:"Эргашбек Бахтиёров",tag:"AI/ML-инженер · создатель Alomat, голосового ИИ для узбекского языка",
  story:"Alomat сканирует профиль Эргашбека",alt:"Портрет Эргашбека Бахтиёрова",tid:"Цель: Эргашбек Бахтиёров · личность подтверждена",vin:"Голосовая команда",q:"«Alomat, просканируй этого человека»",ok:"Слово активации распознано. Запускаю сканирование профиля.",
  dn:"Сканирование завершено · листайте дальше к проектам",cue:"Прокрутите, чтобы вызвать Alomat",st:["выключен","слушает","сканирует","готово"],
  h_proj:"Проекты, которые нашёл Alomat",h_contact:"Давайте дадим голос вашему продукту",p_contact:"Нужен инженер по LLM-агентам, речевому ИИ или AI-бэкенду? Напишите мне, отвечу в течение дня.",
@@ -273,8 +265,8 @@ ru:{h_title:"Как листать рукой",h1:"Держите открыту
   ["Умные весы на ESP32","IoT-весы: датчик взвешивает свежие продукты, веб-интерфейс считает цену за килограмм и ведёт корзину."]],
  on_gh:"на GitHub",priv1:"Закрытый репозиторий клиента, демо по запросу",priv2:"Проект VoiceInsight AI",
  g_btn:"Листать рукой",g_stop:"Остановить",g_load:"Загрузка…",g_close:"Закрыть",g_start:"Включаю камеру…",
- g_hint:"Держите открытую ладонь в кадре. Быстрый взмах вверх листает вниз, быстрый взмах вниз листает вверх, как будто толкаете страницу. Медленные движения не учитываются, кулак останавливает.",
- g_fist:["Кулак","пауза"],g_up:["Быстро вверх","листаю вниз"],g_down:["Быстро вниз","листаю вверх"],g_mid:["Медленно","не учитывается"],
+ g_hint:"Держите открытую ладонь в кадре. Быстрый взмах вверх листает вверх, быстрый взмах вниз листает вниз. Медленные движения не учитываются, кулак останавливает.",
+ g_fist:["Кулак","пауза"],g_up:["Быстро вверх","листаю вверх"],g_down:["Быстро вниз","листаю вниз"],g_mid:["Медленно","не учитывается"],
  g_nocam:"Здесь страница не может использовать камеру. Откройте сайт по его собственному адресу в Chrome.",
  g_blocked:"Доступ к камере заблокирован. Предпросмотр claude.ai не разрешает камеру: откройте сайт по его адресу и разрешите камеру.",
  g_fail:"Не удалось включить камеру на этом устройстве.",g_model:"Модель отслеживания руки здесь не загрузилась. Она работает, когда сайт открыт по своему адресу."}
@@ -393,13 +385,9 @@ const meter=document.getElementById('spd'),btn=document.getElementById('gbtn'),b
 const note=document.getElementById('gnote'),ntext=document.getElementById('gtext');
 document.getElementById('gclose').addEventListener('click',()=>note.classList.remove('on'));
 const say=t=>{note.classList.add('on');ntext.textContent=t};
-const help=document.getElementById('ghelp');let helpT=0;
-const showHelp=()=>{help.classList.add('on');clearTimeout(helpT);helpT=setTimeout(()=>help.classList.remove('on'),15000)};
-const hideHelp=()=>{help.classList.remove('on');clearTimeout(helpT)};
-document.getElementById('hok').addEventListener('click',hideHelp);
 let running=false,stream=null,lm=null,raf=0,speed=0,lastT=-1;
 const label=()=>t('g_btn');
-const stop=()=>{hideHelp();running=false;cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;box.classList.remove('on');btn.setAttribute('aria-pressed','false');btn.textContent=label()};
+const stop=()=>{running=false;cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;box.classList.remove('on');btn.setAttribute('aria-pressed','false');btn.textContent=label()};
 const up=h=>[[8,6],[12,10],[16,14],[20,18]].filter(([a,b])=>h[a].y<h[b].y).length;
 const hint=()=>t('g_hint');const mm=(k)=>{const [a,b]=t(k);msg.innerHTML='<b>'+a+'</b>: '+b};
 /* speed-based flicks: a fast move up or down scrolls that way; the slower return stroke is ignored */
@@ -420,7 +408,7 @@ const loop=()=>{
    else{
     const dir=vy<-TH?-1:vy>TH?1:0;
     if(dir&&!(dir===-lockDir&&now<lockUntil)){
-     vel-=dir*K*Math.min(3,Math.abs(vy)/TH)*.5;vel=Math.max(-90,Math.min(90,vel));
+     vel+=dir*K*Math.min(3,Math.abs(vy)/TH)*.5;vel=Math.max(-90,Math.min(90,vel));
      lockDir=dir;lockUntil=now+600;
      mm(dir<0?'g_up':'g_down')}
     else if(!dir&&Math.abs(vel)<1)mm('g_mid')}
@@ -428,14 +416,14 @@ const loop=()=>{
  if(Math.abs(vel)>.5){window.scrollBy(0,vel);vel*=FRICTION}else vel=0;
  raf=requestAnimationFrame(loop)};
 const start=async()=>{
- if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){hideHelp();say(t('g_nocam'));return}
- btn.textContent=t('g_load');showHelp();
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say(t('g_nocam'));return}
+ btn.textContent=t('g_load');
  try{stream=await navigator.mediaDevices.getUserMedia({video:{width:320,height:240,facingMode:'user'},audio:false})}
- catch(e){btn.textContent=label();hideHelp();say(e&&e.name==='NotAllowedError'?t('g_blocked'):t('g_fail'));return}
+ catch(e){btn.textContent=label();say(e&&e.name==='NotAllowedError'?t('g_blocked'):t('g_fail'));return}
  try{if(!lm){const v=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
   const fs=await v.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
   lm=await v.HandLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',delegate:'GPU'},runningMode:'VIDEO',numHands:1})}}
- catch(e){stream.getTracks().forEach(t=>t.stop());stream=null;btn.textContent=label();hideHelp();say(t('g_model'));return}
+ catch(e){stream.getTracks().forEach(t=>t.stop());stream=null;btn.textContent=label();say(t('g_model'));return}
  vid.srcObject=stream;await vid.play();
  running=true;prevY=null;vel=0;box.classList.add('on');btn.setAttribute('aria-pressed','true');btn.textContent=t('g_stop');msg.textContent=hint();loop()};
 btn.addEventListener('click',()=>running?stop():start());
