@@ -100,7 +100,8 @@ footer p{color:#c9d1d8;max-width:60ch}
 #cam.on{display:block}
 #cam .view{position:relative;aspect-ratio:4/3;background:#000}
 #cam video,#cam canvas{position:absolute;inset:0;width:100%;height:100%;transform:scaleX(-1);object-fit:cover}
-#cam .zone{position:absolute;left:0;right:0;border-top:1px dashed rgba(255,255,255,.35)}
+#cam .spd{position:absolute;left:8px;right:8px;bottom:8px;height:6px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
+#cam .spd i{display:block;height:100%;width:0;background:#5b656e;transition:width .08s}
 #cam .msg{padding:8px 10px;font-size:13px;line-height:1.35}
 #cam .msg b{color:var(--red)}
 #gnote{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:41;max-width:min(92vw,520px);background:#0b0d0f;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;display:none}
@@ -144,7 +145,7 @@ footer p{color:#c9d1d8;max-width:60ch}
   <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="uz">UZ</button><button type="button" data-l="ru">RU</button></div>
   <button class="gbtn" id="gbtn" type="button" aria-pressed="false" data-i="g_btn"></button>
 </div></nav>
-<div id="cam" aria-live="polite"><div class="view"><video id="vid" playsinline muted></video><canvas id="hc"></canvas><div class="zone" style="top:38%"></div><div class="zone" style="top:62%"></div></div><div class="msg" id="gmsg" data-i="g_start"></div></div>
+<div id="cam" aria-live="polite"><div class="view"><video id="vid" playsinline muted></video><canvas id="hc"></canvas><div class="spd"><i id="spd"></i></div></div><div class="msg" id="gmsg" data-i="g_start"></div></div>
 <div id="gnote" role="status"><span id="gtext"></span><br><button class="gbtn" id="gclose" type="button" style="margin-top:8px" data-i="g_close"></button></div>
 
 <section id="story" data-ia="story">
@@ -216,8 +217,8 @@ en:{nav_scan:"Alomat scan",nav_proj:"Projects",nav_contact:"Contact",name:"Ergas
   ["ESP32 Smart Scale","IoT scale: a load cell weighs fresh products, the web interface prices them by the kilo and keeps a running cart."]],
  on_gh:"on GitHub",priv1:"Private client repository, demo on request",priv2:"VoiceInsight AI project",
  g_btn:"Scroll with hand",g_stop:"Stop hand scroll",g_load:"Loading…",g_close:"Close",g_start:"Starting camera…",
- g_hint:"Show an open hand. Raise it to scroll up, lower it to scroll down, make a fist to pause.",
- g_fist:["Fist","paused"],g_up:["Hand up","scrolling up"],g_down:["Hand down","scrolling down"],g_mid:["Middle","holding"],
+ g_hint:"Keep your open hand in view. Flick it up quickly to scroll up, flick it down quickly to scroll down. Slow moves are ignored; a fist stops.",
+ g_fist:["Fist","paused"],g_up:["Fast up","scrolling up"],g_down:["Fast down","scrolling down"],g_mid:["Slow move","ignored"],
  g_nocam:"This page cannot use the camera here. Open the site on its own web address in Chrome to use hand scrolling.",
  g_blocked:"Camera access was blocked. The claude.ai preview does not allow cameras: open the site on its own web address and allow the camera.",
  g_fail:"Could not start the camera on this device.",g_model:"The hand-tracking model could not load here. It works when the site is opened on its own web address."},
@@ -240,8 +241,8 @@ uz:{nav_scan:"Alomat skaneri",nav_proj:"Loyihalar",nav_contact:"Aloqa",name:"Erg
   ["ESP32 aqlli tarozi","IoT tarozi: sensor yangi mahsulotlarni tortadi, veb-interfeys kilogramm narxi bo‘yicha hisoblab, savatni yuritadi."]],
  on_gh:"GitHub’da",priv1:"Mijozning yopiq repozitoriyasi, demo so‘rov bo‘yicha",priv2:"VoiceInsight AI loyihasi",
  g_btn:"Qo‘l bilan aylantirish",g_stop:"To‘xtatish",g_load:"Yuklanmoqda…",g_close:"Yopish",g_start:"Kamera yoqilmoqda…",
- g_hint:"Ochiq kaftingizni ko‘rsating. Yuqoriga ko‘tarsangiz yuqoriga, pastga tushirsangiz pastga aylanadi, musht qilsangiz to‘xtaydi.",
- g_fist:["Musht","to‘xtatildi"],g_up:["Qo‘l yuqorida","yuqoriga"],g_down:["Qo‘l pastda","pastga"],g_mid:["O‘rtada","joyida"],
+ g_hint:"Ochiq kaftingizni kamerada ushlang. Tez yuqoriga silkitsangiz yuqoriga, tez pastga silkitsangiz pastga aylanadi. Sekin harakat hisobga olinmaydi, musht to‘xtatadi.",
+ g_fist:["Musht","to‘xtatildi"],g_up:["Tez yuqoriga","yuqoriga aylanmoqda"],g_down:["Tez pastga","pastga aylanmoqda"],g_mid:["Sekin harakat","hisobga olinmadi"],
  g_nocam:"Bu sahifa bu yerda kamerani ishlata olmaydi. Qo‘l bilan aylantirish uchun saytni o‘z manzilida Chrome’da oching.",
  g_blocked:"Kameraga ruxsat berilmadi. claude.ai ko‘rinishi kamerani ruxsat etmaydi: saytni o‘z manzilida ochib, kameraga ruxsat bering.",
  g_fail:"Bu qurilmada kamerani yoqib bo‘lmadi.",g_model:"Qo‘lni kuzatish modeli bu yerda yuklanmadi. Sayt o‘z manzilida ochilganda ishlaydi."},
@@ -264,8 +265,8 @@ ru:{nav_scan:"Скан Alomat",nav_proj:"Проекты",nav_contact:"Конта
   ["Умные весы на ESP32","IoT-весы: датчик взвешивает свежие продукты, веб-интерфейс считает цену за килограмм и ведёт корзину."]],
  on_gh:"на GitHub",priv1:"Закрытый репозиторий клиента, демо по запросу",priv2:"Проект VoiceInsight AI",
  g_btn:"Листать рукой",g_stop:"Остановить",g_load:"Загрузка…",g_close:"Закрыть",g_start:"Включаю камеру…",
- g_hint:"Покажите открытую ладонь. Поднимите руку, чтобы листать вверх, опустите, чтобы листать вниз, сожмите кулак для паузы.",
- g_fist:["Кулак","пауза"],g_up:["Рука вверху","вверх"],g_down:["Рука внизу","вниз"],g_mid:["Середина","стоп"],
+ g_hint:"Держите открытую ладонь в кадре. Быстрый взмах вверх листает вверх, быстрый взмах вниз листает вниз. Медленные движения не учитываются, кулак останавливает.",
+ g_fist:["Кулак","пауза"],g_up:["Быстро вверх","листаю вверх"],g_down:["Быстро вниз","листаю вниз"],g_mid:["Медленно","не учитывается"],
  g_nocam:"Здесь страница не может использовать камеру. Откройте сайт по его собственному адресу в Chrome.",
  g_blocked:"Доступ к камере заблокирован. Предпросмотр claude.ai не разрешает камеру: откройте сайт по его адресу и разрешите камеру.",
  g_fail:"Не удалось включить камеру на этом устройстве.",g_model:"Модель отслеживания руки здесь не загрузилась. Она работает, когда сайт открыт по своему адресу."}
@@ -380,7 +381,7 @@ tick();
 
 /* hand-gesture scrolling (MediaPipe Hands on the device; works when the site has its own web address) */
 {
-const btn=document.getElementById('gbtn'),box=document.getElementById('cam'),vid=document.getElementById('vid'),hc=document.getElementById('hc'),msg=document.getElementById('gmsg');
+const meter=document.getElementById('spd'),btn=document.getElementById('gbtn'),box=document.getElementById('cam'),vid=document.getElementById('vid'),hc=document.getElementById('hc'),msg=document.getElementById('gmsg');
 const note=document.getElementById('gnote'),ntext=document.getElementById('gtext');
 document.getElementById('gclose').addEventListener('click',()=>note.classList.remove('on'));
 const say=t=>{note.classList.add('on');ntext.textContent=t};
@@ -389,19 +390,30 @@ const label=()=>t('g_btn');
 const stop=()=>{running=false;cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;box.classList.remove('on');btn.setAttribute('aria-pressed','false');btn.textContent=label()};
 const up=h=>[[8,6],[12,10],[16,14],[20,18]].filter(([a,b])=>h[a].y<h[b].y).length;
 const hint=()=>t('g_hint');const mm=(k)=>{const [a,b]=t(k);msg.innerHTML='<b>'+a+'</b>: '+b};
+/* speed-based flicks: a fast move up or down scrolls that way; the slower return stroke is ignored */
+let prevY=null,prevT=0,vy=0,vel=0,lockDir=0,lockUntil=0;
+const TH=1.1,K=26,FRICTION=.9;
 const loop=()=>{
  if(!running)return;
+ const now=performance.now();
  if(vid.readyState>=2&&vid.currentTime!==lastT){
-  lastT=vid.currentTime;const r=lm.detectForVideo(vid,performance.now());
+  lastT=vid.currentTime;const r=lm.detectForVideo(vid,now);
   const ctx=hc.getContext('2d');hc.width=vid.videoWidth;hc.height=vid.videoHeight;ctx.clearRect(0,0,hc.width,hc.height);
-  if(r.landmarks&&r.landmarks.length){const h=r.landmarks[0],n=up(h),y=h[9].y;
+  if(r.landmarks&&r.landmarks.length){const h=r.landmarks[0],n=up(h),y=(h[0].y+h[9].y)/2;
    ctx.fillStyle='#e8251a';for(const q of h){ctx.beginPath();ctx.arc(q.x*hc.width,q.y*hc.height,4,0,7);ctx.fill()}
-   if(n<=1){speed=0;mm('g_fist')}
-   else if(y<.38){speed=-(.38-y)*90-6;mm('g_up')}
-   else if(y>.62){speed=(y-.62)*90+6;mm('g_down')}
-   else{speed=0;mm('g_mid')}
-  }else{speed=0;msg.textContent=hint()}}
- if(speed)window.scrollBy(0,speed);
+   if(prevY!==null){const dt=Math.max(.016,(now-prevT)/1000);vy=vy*.5+((y-prevY)/dt)*.5}
+   prevY=y;prevT=now;
+   meter.style.width=Math.min(100,Math.abs(vy)/TH*50)+'%';meter.style.background=Math.abs(vy)>TH?'#e8251a':'#5b656e';
+   if(n<=1){vel=0;mm('g_fist')}
+   else{
+    const dir=vy<-TH?-1:vy>TH?1:0;
+    if(dir&&!(dir===-lockDir&&now<lockUntil)){
+     vel+=dir*K*Math.min(3,Math.abs(vy)/TH)*.5;vel=Math.max(-90,Math.min(90,vel));
+     lockDir=dir;lockUntil=now+600;
+     mm(dir<0?'g_up':'g_down')}
+    else if(!dir&&Math.abs(vel)<1)mm('g_mid')}
+  }else{prevY=null;vy=0;msg.textContent=hint()}}
+ if(Math.abs(vel)>.5){window.scrollBy(0,vel);vel*=FRICTION}else vel=0;
  raf=requestAnimationFrame(loop)};
 const start=async()=>{
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say(t('g_nocam'));return}
@@ -413,7 +425,7 @@ const start=async()=>{
   lm=await v.HandLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',delegate:'GPU'},runningMode:'VIDEO',numHands:1})}}
  catch(e){stream.getTracks().forEach(t=>t.stop());stream=null;btn.textContent=label();say(t('g_model'));return}
  vid.srcObject=stream;await vid.play();
- running=true;box.classList.add('on');btn.setAttribute('aria-pressed','true');btn.textContent=t('g_stop');msg.textContent=hint();loop()};
+ running=true;prevY=null;vel=0;box.classList.add('on');btn.setAttribute('aria-pressed','true');btn.textContent=t('g_stop');msg.textContent=hint();loop()};
 btn.addEventListener('click',()=>running?stop():start());
 addEventListener('langchange',()=>{btn.textContent=running?t('g_stop'):label()});
 }
