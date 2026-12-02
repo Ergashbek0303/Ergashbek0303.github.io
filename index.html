@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ergashbek Baxtiyorov</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* palette fixed dark in both themes: one sci-fi console world
+   VOICE occasion: a personal site told as a short scroll film
+   IDEA Alomat, his voice AI, hears its wake word, maps his face like his own face-recognition project and scans him into a HUD profile
+   PICTURE his photo, a red face-landmark mesh drawing itself over it, then a HUD of panels typing out his profile
+   COLOUR near-black #07090b, signal red #e8251a for the face mesh and live data, white text
+   TYPE Chakra Petch for HUD labels + Inter Tight titles + Inter text
+   LAYOUT a sticky full-screen stage; laptop: photo centre then left with HUD right; phone: photo on top, one HUD panel below */
+:root{color-scheme:dark;--bg:#07090b;--panel:rgba(16,20,24,.82);--ink:#eef1f3;--soft:#a7b0b8;--line:#262c32;--red:#e8251a;--hot:#ff6a4d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+#bg{position:fixed;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%}
+nav{position:fixed;top:0;left:0;right:0;z-index:30;background:rgba(7,9,11,.7);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:10px max(5vw,16px)}
+nav b{font-family:"Inter Tight";font-size:16px;margin-right:auto}
+nav b i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:8px;animation:blink 1.6s infinite}
+nav a{text-decoration:none;font-size:15px;opacity:.85;padding:6px 0}
+nav a:hover{opacity:1;text-decoration:underline}
+.lang{display:flex;border:1px solid #4a535b;border-radius:6px;overflow:hidden}
+.lang button{min-height:38px;min-width:40px;background:transparent;color:var(--soft);border:0;font:600 13px Inter,sans-serif;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.gbtn{min-height:38px;padding:0 14px;border-radius:6px;border:1px solid #4a535b;background:transparent;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.gbtn[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.gbtn:focus-visible,.btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* the story */
+#story{position:relative;height:900svh}
+.stage{position:sticky;top:0;height:100svh;overflow:hidden}
+.who{position:absolute;left:50%;top:54%;height:min(74svh,820px);aspect-ratio:344/503;transform:translate(-50%,-50%);will-change:transform}
+.who img,.who svg{position:absolute;inset:0;width:100%;height:100%}
+.who img{filter:drop-shadow(0 30px 60px rgba(232,37,26,.18))}
+#mesh line{stroke:#ff6a4d;stroke-width:.9;opacity:.75}
+#mesh circle{fill:#fff;stroke:#e8251a;stroke-width:1.2}
+#mesh .lbl{font:600 9px "Chakra Petch",sans-serif;fill:#ff6a4d}
+.scan{position:absolute;left:8%;right:8%;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent);box-shadow:0 0 14px var(--red);top:10%;opacity:0;animation:scan 2.4s ease-in-out infinite alternate}
+.brk{position:absolute;inset:4% 6% 26%;opacity:0;pointer-events:none;background:
+ linear-gradient(var(--red),var(--red)) 0 0/26px 2px no-repeat,linear-gradient(var(--red),var(--red)) 0 0/2px 26px no-repeat,
+ linear-gradient(var(--red),var(--red)) 100% 0/26px 2px no-repeat,linear-gradient(var(--red),var(--red)) 100% 0/2px 26px no-repeat,
+ linear-gradient(var(--red),var(--red)) 0 100%/26px 2px no-repeat,linear-gradient(var(--red),var(--red)) 0 100%/2px 26px no-repeat,
+ linear-gradient(var(--red),var(--red)) 100% 100%/26px 2px no-repeat,linear-gradient(var(--red),var(--red)) 100% 100%/2px 26px no-repeat}
+.tid{position:absolute;left:6%;bottom:-2%;font:600 13px "Chakra Petch",sans-serif;color:var(--hot);opacity:0;white-space:nowrap}
+.intro{position:absolute;left:max(5vw,16px);bottom:14svh;max-width:min(36vw,520px)}
+.intro h1{font-size:clamp(40px,5.4vw,80px)}
+.intro p{font:500 clamp(18px,1.8vw,22px) "Inter Tight",sans-serif;color:#c9d1d8;margin:14px 0 0}
+.cue{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);font:600 14px "Chakra Petch",sans-serif;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:6px}
+.cue i{width:2px;height:28px;background:linear-gradient(var(--red),transparent);animation:drip 1.4s infinite}
+.status{position:absolute;right:max(5vw,16px);top:84px;font:600 14px "Chakra Petch",sans-serif;color:var(--soft);text-align:right}
+.status b{display:block;font-size:22px;color:var(--ink)}
+.status b.live{color:var(--hot);text-shadow:0 0 14px rgba(232,37,26,.7)}
+.wake{position:absolute;left:max(5vw,16px);top:40%;width:min(380px,40vw);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;opacity:0;transform:translateY(20px)}
+.wake .q{font:700 clamp(24px,2.4vw,30px)/1.15 "Inter Tight",sans-serif}
+.wake .bars{display:flex;gap:3px;align-items:center;height:40px;margin:10px 0}
+.wake .bars i{flex:1;background:var(--red);border-radius:2px;animation:eq .9s ease-in-out infinite alternate}
+.wake .ok{font:600 15px "Chakra Petch",sans-serif;color:var(--hot);opacity:0}
+.hud{position:absolute;right:max(4vw,16px);top:128px;bottom:28px;width:min(48vw,640px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:12px;opacity:0;pointer-events:none}
+.hud.on{pointer-events:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;position:relative;overflow:hidden;opacity:.25;transition:opacity .3s,border-color .3s}
+.card.act,.card.done{opacity:1}
+.card.act{border-color:var(--red);box-shadow:0 0 0 1px rgba(232,37,26,.35),0 0 30px -8px rgba(232,37,26,.6)}
+.card h3{font:600 15px "Chakra Petch",sans-serif;color:var(--hot);letter-spacing:0;margin-bottom:6px;display:flex;justify-content:space-between;gap:8px}
+.card h3 span{color:var(--soft);font-weight:500}
+.card p{margin:0;font-size:15px;line-height:1.45}
+.card p .c{display:inline-block;width:8px;height:1em;background:var(--red);vertical-align:-2px;margin-left:2px;animation:blink .8s infinite}
+.done-note{position:absolute;left:max(5vw,16px);bottom:24px;font:600 15px "Chakra Petch",sans-serif;color:var(--hot);opacity:0}
+
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h2{font-size:clamp(32px,4vw,46px);margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;perspective:900px}
+.proj{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:8px;transition:transform .25s,border-color .25s}
+.proj:hover{border-color:var(--red)}
+.proj h3{font-size:22px}
+.proj p{margin:0;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag{font-size:13px;padding:3px 10px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+.more{margin-top:auto;padding-top:6px;font-weight:600;font-size:15px;text-decoration:none}
+.more:hover{text-decoration:underline}
+.priv{font-size:14px;color:var(--soft)}
+.contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid #4a535b;border-radius:6px;text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);background:transparent;cursor:pointer;font-family:inherit}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{border-color:#eef1f3}
+.copied{font-size:14px;color:var(--soft);align-self:center}
+footer p{color:#c9d1d8;max-width:60ch}
+.small{font-size:14px;color:var(--soft);margin-top:28px}
+#cam{position:fixed;right:16px;bottom:16px;z-index:40;width:200px;background:#0b0d0f;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:none}
+#cam.on{display:block}
+#cam .view{position:relative;aspect-ratio:4/3;background:#000}
+#cam video,#cam canvas{position:absolute;inset:0;width:100%;height:100%;transform:scaleX(-1);object-fit:cover}
+#cam .zone{position:absolute;left:0;right:0;border-top:1px dashed rgba(255,255,255,.35)}
+#cam .msg{padding:8px 10px;font-size:13px;line-height:1.35}
+#cam .msg b{color:var(--red)}
+#gnote{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:41;max-width:min(92vw,520px);background:#0b0d0f;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;display:none}
+#gnote.on{display:block}
+@keyframes blink{50%{opacity:.25}}
+@keyframes scan{to{top:62%}}
+@keyframes drip{from{transform:scaleY(.2);transform-origin:top}to{transform:scaleY(1);transform-origin:top}}
+@keyframes eq{from{height:12%}to{height:100%}}
+@media(max-width:760px){nav a{display:none}}
+@media(max-width:1000px){nav .wrap{flex-wrap:nowrap;gap:10px}nav b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gbtn,.lang{flex:none}}
+@media(max-width:520px){#gbtn{max-width:9.5em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:400px){.lang button{min-width:32px}nav .wrap{flex-wrap:nowrap;gap:8px}nav b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gbtn{flex:none;padding:0 10px;font-size:13px;min-height:36px}}
+/* one-panel modes, chosen by script: portrait (phones, tablets upright) and land (short landscape screens) */
+.single .hud{display:block;width:auto}
+.single .card{position:absolute;inset:0;opacity:0}
+.single .card.act{opacity:1}
+.single .card p{font-size:16px}
+.single .done-note{display:none}
+.portrait .who{top:38%;height:min(48svh,560px)}
+.portrait .intro{left:16px;right:16px;bottom:12svh;max-width:none}
+.portrait .intro h1{font-size:clamp(36px,9vw,64px)}
+.portrait .status{top:60px;right:16px}.portrait .status b{font-size:18px}
+.portrait .wake{left:16px;right:16px;width:auto;max-width:560px;margin:0 auto;top:auto;bottom:10svh}
+.portrait .hud{left:16px;right:16px;max-width:620px;margin:0 auto;top:auto;bottom:16px;height:min(30svh,230px)}
+.land .who{top:56%;height:min(80svh,760px)}
+.land .intro{bottom:10svh;max-width:min(38vw,460px)}
+.land .intro h1{font-size:clamp(30px,6svh+2vw,56px)}
+.land .intro p{font-size:16px}
+.land .status{top:56px}.land .status b{font-size:18px}
+.land .wake{top:auto;bottom:12svh;width:min(360px,40vw)}
+.land .hud{right:max(4vw,16px);left:auto;width:min(46vw,460px);top:auto;bottom:16px;height:min(62svh,280px)}
+.land .cue{display:none}
+@media(prefers-reduced-motion:reduce){.scan,.cue i,.wake .bars i,nav b i{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<nav><div class="wrap">
+  <b><i></i><span data-i="name"></span></b>
+  <a href="#story" data-i="nav_scan"></a><a href="#projects" data-i="nav_proj"></a><a href="#contact" data-i="nav_contact"></a>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="uz">UZ</button><button type="button" data-l="ru">RU</button></div>
+  <button class="gbtn" id="gbtn" type="button" aria-pressed="false" data-i="g_btn"></button>
+</div></nav>
+<div id="cam" aria-live="polite"><div class="view"><video id="vid" playsinline muted></video><canvas id="hc"></canvas><div class="zone" style="top:38%"></div><div class="zone" style="top:62%"></div></div><div class="msg" id="gmsg" data-i="g_start"></div></div>
+<div id="gnote" role="status"><span id="gtext"></span><br><button class="gbtn" id="gclose" type="button" style="margin-top:8px" data-i="g_close"></button></div>
+
+<section id="story" data-ia="story">
+ <div class="stage" id="stage">
+  <div class="intro" id="intro">
+   <h1 data-i="name"></h1>
+   <p data-i="tag"></p>
+  </div>
+  <div class="status" id="status">Alomat<b id="sv">offline</b></div>
+
+  <div class="who" id="who">
+   <img src="me.webp" alt="" data-ialt="alt" width="344" height="503">
+   <svg viewBox="0 0 344 503" aria-hidden="true" id="mesh"></svg>
+   <div class="brk" id="brk"></div>
+   <div class="scan" id="scan"></div>
+   <div class="tid" id="tid" data-i="tid"></div>
+  </div>
+
+  <div class="wake" id="wake" aria-live="polite">
+   <div style="font:600 13px 'Chakra Petch';color:var(--soft)" data-i="vin"></div>
+   <div class="q" data-i="q"></div>
+   <div class="bars" id="bars"></div>
+   <div class="ok" id="ok" data-i="ok"></div>
+  </div>
+
+  <div class="hud" id="hud"></div>
+  <div class="done-note" id="dn" data-i="dn"></div>
+  <div class="cue" id="cue"><span data-i="cue"></span><i></i></div>
+ </div>
+</section>
+
+<section class="band" id="projects"><div class="wrap">
+  <h2 data-i="h_proj"></h2>
+  <div class="grid" id="proj"></div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <h2 data-i="h_contact"></h2>
+  <p data-i="p_contact"></p>
+  <div class="contact">
+    <a class="btn red" href="mailto:ergshbek2004@gmail.com">ergshbek2004@gmail.com</a>
+    <button class="btn" id="copy" type="button" data-i="copy"></button>
+    <a class="btn" href="https://github.com/Ergashbek0303">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/ergashbek-baxtiyorov-ab6791352">LinkedIn</a>
+    <span class="copied" id="copied" aria-live="polite"></span>
+  </div>
+  <p class="small" data-i="foot"></p>
+</div></footer>
+
+<script>
+/* translations: English, Uzbek (Latin), Russian */
+window.I18N={
+en:{nav_scan:"Alomat scan",nav_proj:"Projects",nav_contact:"Contact",name:"Ergashbek Baxtiyorov",tag:"AI/ML Engineer · builder of Alomat, a voice AI for Uzbek",
+ story:"Alomat scans Ergashbek's profile",alt:"Portrait of Ergashbek Baxtiyorov",tid:"Target: Ergashbek Baxtiyorov · identity confirmed",vin:"Voice input",q:"“Alomat, scan this person”",ok:"Wake word detected. Starting profile scan.",
+ dn:"Scan complete · scroll on for projects",cue:"Scroll to call Alomat",st:["offline","listening","scanning","scan complete"],
+ h_proj:"Projects Alomat found",h_contact:"Let's build a voice for your product",p_contact:"Looking for an engineer for LLM agents, speech AI or an AI backend? Write to me and I'll reply within a day.",
+ copy:"Copy email",copied:"Email copied",foot:"© 2026 Ergashbek Baxtiyorov · Tashkent, Uzbekistan",
+ cards:[["Identity","Ergashbek Baxtiyorov · Tashkent, Uzbekistan · B.Sc. Computer Science, Inha University in Tashkent, 2025"],
+  ["Role","AI/ML Engineer: speech AI for Uzbek and Russian, LLM agents, OCR and computer vision"],
+  ["Experience","Ovozify Labs: AI Engineer, Uzbek speech recognition, Dec 2025 – Aug 2026. Expert Group: contract engineer for Expert CRM, Jul – Aug 2026"],
+  ["Shipped","A voice agent that answers a clinic's calls in Uzbek and transfers callers to an operator. Offline invoice OCR with Qwen3-VL"],
+  ["Skills","Python · PyTorch · Hugging Face · Whisper · OpenAI and Claude APIs · FastAPI · PostgreSQL · Docker"],
+  ["Contact","ergshbek2004@gmail.com · github.com/Ergashbek0303 · open to remote AI/ML roles"]],
+ proj:[["Clinic voice agent","Answers a clinic's phone calls in Uzbek, gives information about the clinic and transfers callers to a human operator when needed."],
+  ["Alomat wake word on ESP32","The custom wake word \"Alomat\" for a hardware voice assistant: INMP441 microphone, MAX98357A speaker, Bluetooth audio between two ESP32 boards."],
+  ["Expert CRM","CRM, online shop and Telegram bot for a retailer with a central warehouse, with offline invoice OCR by a local vision model."],
+  ["Call analytics","AI call analysis for a contact center: speech recognition plus LLM speaker identification, sentiment, topics and summaries."],
+  ["Face recognition attendance","Attendance system that detects and recognises faces on GPU with YOLOv8 and FaceNet."],
+  ["ESP32 Smart Scale","IoT scale: a load cell weighs fresh products, the web interface prices them by the kilo and keeps a running cart."]],
+ on_gh:"on GitHub",priv1:"Private client repository, demo on request",priv2:"VoiceInsight AI project",
+ g_btn:"Scroll with hand",g_stop:"Stop hand scroll",g_load:"Loading…",g_close:"Close",g_start:"Starting camera…",
+ g_hint:"Show an open hand. Raise it to scroll up, lower it to scroll down, make a fist to pause.",
+ g_fist:["Fist","paused"],g_up:["Hand up","scrolling up"],g_down:["Hand down","scrolling down"],g_mid:["Middle","holding"],
+ g_nocam:"This page cannot use the camera here. Open the site on its own web address in Chrome to use hand scrolling.",
+ g_blocked:"Camera access was blocked. The claude.ai preview does not allow cameras: open the site on its own web address and allow the camera.",
+ g_fail:"Could not start the camera on this device.",g_model:"The hand-tracking model could not load here. It works when the site is opened on its own web address."},
+uz:{nav_scan:"Alomat skaneri",nav_proj:"Loyihalar",nav_contact:"Aloqa",name:"Ergashbek Baxtiyorov",tag:"AI/ML muhandisi · o‘zbek tili uchun ovozli AI — Alomat yaratuvchisi",
+ story:"Alomat Ergashbekning profilini skanerlaydi",alt:"Ergashbek Baxtiyorov portreti",tid:"Nishon: Ergashbek Baxtiyorov · shaxs tasdiqlandi",vin:"Ovozli buyruq",q:"“Alomat, bu odamni skanerla”",ok:"Uyg‘otish so‘zi aniqlandi. Profil skaneri boshlanmoqda.",
+ dn:"Skaner tugadi · loyihalar uchun pastga suring",cue:"Alomatni chaqirish uchun pastga suring",st:["o‘chiq","tinglamoqda","skanerlamoqda","skaner tugadi"],
+ h_proj:"Alomat topgan loyihalar",h_contact:"Mahsulotingizga ovoz beraylik",p_contact:"LLM agentlar, nutq AI yoki AI backend bo‘yicha muhandis kerakmi? Yozing, bir kun ichida javob beraman.",
+ copy:"Emailni nusxalash",copied:"Email nusxalandi",foot:"© 2026 Ergashbek Baxtiyorov · Toshkent, O‘zbekiston",
+ cards:[["Shaxs","Ergashbek Baxtiyorov · Toshkent, O‘zbekiston · Kompyuter fanlari bakalavri, Toshkentdagi Inha universiteti, 2025"],
+  ["Lavozim","AI/ML muhandisi: o‘zbek va rus tillari uchun nutq AI, LLM agentlar, OCR va kompyuter ko‘rish"],
+  ["Tajriba","Ovozify Labs: AI muhandisi, o‘zbek nutqini tanish, 2025-yil dekabr – 2026-yil avgust. Expert Group: Expert CRM bo‘yicha shartnoma asosidagi muhandis, 2026-yil iyul – avgust"],
+  ["Ishga tushirilgan","Klinika qo‘ng‘iroqlariga o‘zbek tilida javob beradigan va qo‘ng‘iroqni operatorga yo‘naltiradigan ovozli agent. Qwen3-VL bilan offline nakladnoy OCR"],
+  ["Ko‘nikmalar","Python · PyTorch · Hugging Face · Whisper · OpenAI va Claude API · FastAPI · PostgreSQL · Docker"],
+  ["Aloqa","ergshbek2004@gmail.com · github.com/Ergashbek0303 · masofaviy AI/ML ishlariga ochiqman"]],
+ proj:[["Klinika ovozli agenti","Klinikaning telefon qo‘ng‘iroqlariga o‘zbek tilida javob beradi, klinika haqida ma’lumot beradi va kerak bo‘lsa qo‘ng‘iroqni operatorga yo‘naltiradi."],
+  ["ESP32’da Alomat uyg‘otish so‘zi","Qurilmadagi ovozli yordamchi uchun maxsus \"Alomat\" uyg‘otish so‘zi: INMP441 mikrofon, MAX98357A karnay, ikki ESP32 orasida Bluetooth audio."],
+  ["Expert CRM","Markaziy omborli savdo kompaniyasi uchun CRM, onlayn do‘kon va Telegram bot; lokal vision model bilan offline nakladnoy OCR."],
+  ["Qo‘ng‘iroqlar tahlili","Call-markaz uchun AI tahlil: nutqni tanish va LLM yordamida so‘zlovchini aniqlash, kayfiyat, mavzular va xulosalar."],
+  ["Yuzni tanish orqali davomat","YOLOv8 va FaceNet yordamida GPU’da yuzlarni aniqlab, tanib oladigan davomat tizimi."],
+  ["ESP32 aqlli tarozi","IoT tarozi: sensor yangi mahsulotlarni tortadi, veb-interfeys kilogramm narxi bo‘yicha hisoblab, savatni yuritadi."]],
+ on_gh:"GitHub’da",priv1:"Mijozning yopiq repozitoriyasi, demo so‘rov bo‘yicha",priv2:"VoiceInsight AI loyihasi",
+ g_btn:"Qo‘l bilan aylantirish",g_stop:"To‘xtatish",g_load:"Yuklanmoqda…",g_close:"Yopish",g_start:"Kamera yoqilmoqda…",
+ g_hint:"Ochiq kaftingizni ko‘rsating. Yuqoriga ko‘tarsangiz yuqoriga, pastga tushirsangiz pastga aylanadi, musht qilsangiz to‘xtaydi.",
+ g_fist:["Musht","to‘xtatildi"],g_up:["Qo‘l yuqorida","yuqoriga"],g_down:["Qo‘l pastda","pastga"],g_mid:["O‘rtada","joyida"],
+ g_nocam:"Bu sahifa bu yerda kamerani ishlata olmaydi. Qo‘l bilan aylantirish uchun saytni o‘z manzilida Chrome’da oching.",
+ g_blocked:"Kameraga ruxsat berilmadi. claude.ai ko‘rinishi kamerani ruxsat etmaydi: saytni o‘z manzilida ochib, kameraga ruxsat bering.",
+ g_fail:"Bu qurilmada kamerani yoqib bo‘lmadi.",g_model:"Qo‘lni kuzatish modeli bu yerda yuklanmadi. Sayt o‘z manzilida ochilganda ishlaydi."},
+ru:{nav_scan:"Скан Alomat",nav_proj:"Проекты",nav_contact:"Контакты",name:"Эргашбек Бахтиёров",tag:"AI/ML-инженер · создатель Alomat, голосового ИИ для узбекского языка",
+ story:"Alomat сканирует профиль Эргашбека",alt:"Портрет Эргашбека Бахтиёрова",tid:"Цель: Эргашбек Бахтиёров · личность подтверждена",vin:"Голосовая команда",q:"«Alomat, просканируй этого человека»",ok:"Слово активации распознано. Запускаю сканирование профиля.",
+ dn:"Сканирование завершено · листайте дальше к проектам",cue:"Прокрутите, чтобы вызвать Alomat",st:["выключен","слушает","сканирует","готово"],
+ h_proj:"Проекты, которые нашёл Alomat",h_contact:"Давайте дадим голос вашему продукту",p_contact:"Нужен инженер по LLM-агентам, речевому ИИ или AI-бэкенду? Напишите мне, отвечу в течение дня.",
+ copy:"Скопировать email",copied:"Email скопирован",foot:"© 2026 Эргашбек Бахтиёров · Ташкент, Узбекистан",
+ cards:[["Личность","Эргашбек Бахтиёров · Ташкент, Узбекистан · бакалавр компьютерных наук, Университет Инха в Ташкенте, 2025"],
+  ["Роль","AI/ML-инженер: речевой ИИ для узбекского и русского, LLM-агенты, OCR и компьютерное зрение"],
+  ["Опыт","Ovozify Labs: AI-инженер, распознавание узбекской речи, дек. 2025 – авг. 2026. Expert Group: инженер по контракту, Expert CRM, июль – авг. 2026"],
+  ["Внедрено","Голосовой агент, который отвечает на звонки клиники на узбекском и переводит звонящих на оператора. Офлайн-OCR накладных на Qwen3-VL"],
+  ["Навыки","Python · PyTorch · Hugging Face · Whisper · API OpenAI и Claude · FastAPI · PostgreSQL · Docker"],
+  ["Контакты","ergshbek2004@gmail.com · github.com/Ergashbek0303 · открыт к удалённой работе в AI/ML"]],
+ proj:[["Голосовой агент клиники","Отвечает на телефонные звонки клиники на узбекском, рассказывает о клинике и при необходимости переводит звонок на оператора."],
+  ["Слово активации Alomat на ESP32","Собственное слово активации «Alomat» для аппаратного голосового помощника: микрофон INMP441, динамик MAX98357A, Bluetooth-аудио между двумя ESP32."],
+  ["Expert CRM","CRM, интернет-магазин и Telegram-бот для сети магазинов с центральным складом, офлайн-OCR накладных локальной vision-моделью."],
+  ["Аналитика звонков","ИИ-анализ звонков для колл-центра: распознавание речи и LLM для определения говорящих, тональности, тем и кратких итогов."],
+  ["Учёт посещаемости по лицу","Система посещаемости, которая находит и распознаёт лица на GPU с YOLOv8 и FaceNet."],
+  ["Умные весы на ESP32","IoT-весы: датчик взвешивает свежие продукты, веб-интерфейс считает цену за килограмм и ведёт корзину."]],
+ on_gh:"на GitHub",priv1:"Закрытый репозиторий клиента, демо по запросу",priv2:"Проект VoiceInsight AI",
+ g_btn:"Листать рукой",g_stop:"Остановить",g_load:"Загрузка…",g_close:"Закрыть",g_start:"Включаю камеру…",
+ g_hint:"Покажите открытую ладонь. Поднимите руку, чтобы листать вверх, опустите, чтобы листать вниз, сожмите кулак для паузы.",
+ g_fist:["Кулак","пауза"],g_up:["Рука вверху","вверх"],g_down:["Рука внизу","вниз"],g_mid:["Середина","стоп"],
+ g_nocam:"Здесь страница не может использовать камеру. Откройте сайт по его собственному адресу в Chrome.",
+ g_blocked:"Доступ к камере заблокирован. Предпросмотр claude.ai не разрешает камеру: откройте сайт по его адресу и разрешите камеру.",
+ g_fail:"Не удалось включить камеру на этом устройстве.",g_model:"Модель отслеживания руки здесь не загрузилась. Она работает, когда сайт открыт по своему адресу."}
+};
+(()=>{let l='en';try{l=localStorage.getItem('lang')||''}catch(e){}
+ if(!I18N[l]){const n=(navigator.language||'en').slice(0,2);l=I18N[n]?n:'en'}
+ const h=location.hash.slice(1);if(I18N[h])l=h;
+ window.LANG=l;window.t=k=>I18N[window.LANG][k]??I18N.en[k];})();
+
+</script>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=v=>Math.max(0,Math.min(1,v)),seg=(p,a,b)=>clamp((p-a)/(b-a));
+const out3=t=>1-(1-t)**3,back=t=>{const c=1.6;return 1+(c+1)*(t-1)**3+c*(t-1)**2};
+
+/* HUD panels: Alomat's findings */
+const cards=()=>t('cards');
+const hud=document.getElementById('hud');
+const drawCards=()=>{hud.innerHTML=cards().map(([h],i)=>`<div class="card"><h3>${esc(h)}<span>0${i+1}/06</span></h3><p></p></div>`).join('')};drawCards();
+let cEls=[...hud.children],cP=cEls.map(c=>c.querySelector('p'));
+document.getElementById('bars').innerHTML=Array.from({length:30},(_,i)=>`<i style="animation-delay:${(i*37%300)/1000}s"></i>`).join('');
+
+/* face landmarks in photo pixels and the mesh between them */
+const L=[[172,118],[118,150],[226,150],[90,190],[254,190],[124,181],[150,177],[194,177],[220,181],[130,198],[150,199],[194,199],[214,198],[172,205],[172,250],[156,258],[188,258],[110,240],[234,240],[148,287],[172,282],[196,287],[172,298],[96,275],[248,275],[112,312],[232,312],[140,332],[204,332],[172,340]];
+const E=[[0,1],[0,2],[1,3],[2,4],[1,5],[5,6],[6,0],[0,7],[7,8],[8,2],[3,5],[4,8],[5,9],[9,10],[10,6],[7,11],[11,12],[12,8],[10,13],[13,11],[6,13],[13,7],[13,14],[14,15],[14,16],[15,10],[16,11],[9,17],[12,18],[3,17],[4,18],[17,15],[18,16],[15,19],[16,21],[19,20],[20,21],[19,22],[22,21],[14,20],[17,23],[18,24],[23,19],[24,21],[23,25],[24,26],[25,27],[26,28],[27,29],[28,29],[27,22],[28,22],[22,29],[25,19],[26,21]];
+const mesh=document.getElementById('mesh');
+mesh.innerHTML=E.map(([i,j])=>`<line x1="${L[i][0]}" y1="${L[i][1]}" x2="${L[j][0]}" y2="${L[j][1]}"/>`).join('')+L.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6"/>`).join('')+
+ '<text class="lbl" x="232" y="196">eye L 0.98</text><text class="lbl" x="58" y="196" text-anchor="start">eye R</text><text class="lbl" x="196" y="250">nose</text><text class="lbl" x="208" y="300">mouth</text>';
+const mL=[...mesh.querySelectorAll('line')],mC=[...mesh.querySelectorAll('circle')],mT=[...mesh.querySelectorAll('text')];
+const story=document.getElementById('story'),who=document.getElementById('who'),intro=document.getElementById('intro'),cue=document.getElementById('cue');
+const sv=document.getElementById('sv'),wake=document.getElementById('wake'),ok=document.getElementById('ok');
+const scan=document.getElementById('scan'),brk=document.getElementById('brk'),tid=document.getElementById('tid'),dn=document.getElementById('dn');
+const stage=document.getElementById('stage');let mode='wide';
+const setMode=()=>{const w=innerWidth,h=innerHeight;mode=(w<1000&&w/h<1.15)||w<640?'portrait':(h<600||w<1000)?'land':'wide';stage.classList.toggle('single',mode!=='wide');stage.classList.toggle('portrait',mode==='portrait');stage.classList.toggle('land',mode==='land')};
+setMode();
+let last=-1;
+const render=()=>{
+ const total=story.offsetHeight-innerHeight;
+ const p=clamp((scrollY-story.offsetTop)/Math.max(1,total));
+ if(p===last)return;last=p;
+ // 1 intro
+ const fi=1-seg(p,.05,.12);intro.style.opacity=fi;intro.style.transform=`translateY(${(1-fi)*-30}px)`;cue.style.opacity=1-seg(p,.02,.06);
+ // 2 wake word
+ const w=seg(p,.08,.12)*(1-seg(p,.22,.26));wake.style.opacity=w;wake.style.transform=`translateY(${(1-w)*20}px)`;
+ ok.style.opacity=seg(p,.15,.17);
+ sv.textContent=t('st')[p<.08?0:p<.18?1:p<.985?2:3];sv.className=p>=.08?'live':'';
+ // 3 face mesh draws itself
+ const m=seg(p,.18,.32);
+ mC.forEach((c,i)=>{c.style.opacity=clamp(m*L.length*1.2-i)});
+ mL.forEach((l,i)=>{l.style.opacity=.75*clamp(m*E.length*1.1-i)});
+ mT.forEach(t=>t.style.opacity=seg(p,.3,.33));
+ // 4 switch to HUD layout
+ const tt=out3(seg(p,.32,.4));
+ who.style.transform=mode==='portrait'?`translate(-50%,-50%) translateY(${-tt*8}svh) scale(${1-tt*.42})`:mode==='land'?`translate(calc(-50% + ${12*(1-tt)-22*tt}vw),-50%) scale(${1-tt*.1})`:`translate(calc(-50% + ${14*(1-tt)-24*tt}vw),-50%) scale(${1-tt*.12})`;
+ hud.style.opacity=tt;hud.classList.toggle('on',tt>.5);
+ scan.style.opacity=seg(p,.18,.22)*(p<.985?1:.3);brk.style.opacity=tid.style.opacity=seg(p,.3,.34);
+ // 6 panels type out one by one
+ const s0=.4,len=.097;
+ cEls.forEach((c,i)=>{const k=seg(p,s0+i*len,s0+(i+1)*len-.012),txt=cards()[i][1],n=Math.round(txt.length*k);
+  c.classList.toggle('act',k>0&&k<1||(i===5&&k>=1&&mode!=='wide'));c.classList.toggle('done',k>=1);
+  if(mode!=='wide'&&k>=1&&i<5&&seg(p,s0+(i+1)*len,1)>0)c.classList.remove('done');
+  cP[i].innerHTML=esc(txt.slice(0,n))+(k>0&&k<1?'<span class="c"></span>':'')});
+ dn.style.opacity=seg(p,.985,1);
+};
+addEventListener('scroll',()=>requestAnimationFrame(render),{passive:true});
+addEventListener('resize',()=>{setMode();last=-1;render()});
+render();
+
+/* projects */
+const projects=[
+ {tags:["Whisper","LLM","FastAPI","WebSockets"],url:"https://github.com/Ergashbek0303/voice_assistant",repo:"voice_assistant"},
+ {tags:["C","ESP32","I2S","BLE"],url:"https://github.com/Ergashbek0303/wakeword",repo:"wakeword"},
+ {tags:["Node.js","Qwen3-VL","PostgreSQL"],priv:"priv1"},
+ {tags:["STT","LLM","MinIO"],priv:"priv2"},
+ {tags:["YOLOv8","FaceNet","CUDA"]},
+ {tags:["ESP32","HX711","C++"]}
+];
+const drawProj=()=>{document.getElementById('proj').innerHTML=projects.map((p,i)=>{const [ti,de]=t('proj')[i];return `<article class="proj"><h3>${esc(ti)}</h3><p>${esc(de)}</p><div class="tags">${p.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>${p.url?`<a class="more" href="${esc(p.url)}">${esc(p.repo)} ${esc(t('on_gh'))} →</a>`:''}${p.priv?`<span class="priv">${esc(t(p.priv))}</span>`:''}</article>`}).join('')};drawProj();
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){const g=document.getElementById('proj');
+ g.addEventListener('pointermove',e=>{const c=e.target.closest('.proj');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateX(${(-y*10).toFixed(2)}deg) rotateY(${(x*12).toFixed(2)}deg)`});
+ g.addEventListener('pointerout',e=>{const c=e.target.closest('.proj');if(c&&!c.contains(e.relatedTarget))c.style.transform=''})}
+
+/* language switch */
+const applyLang=()=>{document.documentElement.lang=LANG;
+ document.querySelectorAll('[data-i]').forEach(el=>{if(el.id==='gbtn'&&el.getAttribute('aria-pressed')==='true')return;el.textContent=t(el.dataset.i)});
+ document.querySelectorAll('[data-ialt]').forEach(el=>el.alt=t(el.dataset.ialt));
+ document.querySelectorAll('[data-ia]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.ia)));
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===LANG)));
+ document.title=t('name');
+ drawCards();cEls=[...hud.children];cP=cEls.map(c=>c.querySelector('p'));drawProj();last=-1;render();
+ window.dispatchEvent(new Event('langchange'))};
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{LANG=b.dataset.l;try{localStorage.setItem('lang',LANG)}catch(e){}applyLang()}));
+applyLang();
+const cb=document.getElementById('copy'),co=document.getElementById('copied');
+cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('ergshbek2004@gmail.com');co.textContent=t('copied')}catch(e){co.textContent='ergshbek2004@gmail.com'}});
+
+/* background particle network */
+const c=document.getElementById('bg'),x=c.getContext('2d');let W,H,pts=[];
+const dpr=Math.min(devicePixelRatio,2);
+const size=()=>{W=c.width=innerWidth*dpr;H=c.height=innerHeight*dpr;const n=Math.round(Math.min(90,innerWidth/14));pts=Array.from({length:n},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.5+.4}))};
+size();addEventListener('resize',size);
+const dd=dpr*120;
+const tick=()=>{x.clearRect(0,0,W,H);
+ for(const q of pts){q.x+=q.vx;q.y+=q.vy;if(q.x<0||q.x>W)q.vx*=-1;if(q.y<0||q.y>H)q.vy*=-1}
+ for(let i=0;i<pts.length;i++){const a=pts[i];x.fillStyle='rgba(232,37,26,.6)';x.beginPath();x.arc(a.x,a.y,a.r*1.5,0,7);x.fill();
+  for(let j=i+1;j<pts.length;j++){const b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<dd){x.strokeStyle=`rgba(232,37,26,${(1-d/dd)*.15})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}}
+ if(!reduce)requestAnimationFrame(tick)};
+tick();
+}
+
+/* hand-gesture scrolling (MediaPipe Hands on the device; works when the site has its own web address) */
+{
+const btn=document.getElementById('gbtn'),box=document.getElementById('cam'),vid=document.getElementById('vid'),hc=document.getElementById('hc'),msg=document.getElementById('gmsg');
+const note=document.getElementById('gnote'),ntext=document.getElementById('gtext');
+document.getElementById('gclose').addEventListener('click',()=>note.classList.remove('on'));
+const say=t=>{note.classList.add('on');ntext.textContent=t};
+let running=false,stream=null,lm=null,raf=0,speed=0,lastT=-1;
+const label=()=>t('g_btn');
+const stop=()=>{running=false;cancelAnimationFrame(raf);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;box.classList.remove('on');btn.setAttribute('aria-pressed','false');btn.textContent=label()};
+const up=h=>[[8,6],[12,10],[16,14],[20,18]].filter(([a,b])=>h[a].y<h[b].y).length;
+const hint=()=>t('g_hint');const mm=(k)=>{const [a,b]=t(k);msg.innerHTML='<b>'+a+'</b>: '+b};
+const loop=()=>{
+ if(!running)return;
+ if(vid.readyState>=2&&vid.currentTime!==lastT){
+  lastT=vid.currentTime;const r=lm.detectForVideo(vid,performance.now());
+  const ctx=hc.getContext('2d');hc.width=vid.videoWidth;hc.height=vid.videoHeight;ctx.clearRect(0,0,hc.width,hc.height);
+  if(r.landmarks&&r.landmarks.length){const h=r.landmarks[0],n=up(h),y=h[9].y;
+   ctx.fillStyle='#e8251a';for(const q of h){ctx.beginPath();ctx.arc(q.x*hc.width,q.y*hc.height,4,0,7);ctx.fill()}
+   if(n<=1){speed=0;mm('g_fist')}
+   else if(y<.38){speed=-(.38-y)*90-6;mm('g_up')}
+   else if(y>.62){speed=(y-.62)*90+6;mm('g_down')}
+   else{speed=0;mm('g_mid')}
+  }else{speed=0;msg.textContent=hint()}}
+ if(speed)window.scrollBy(0,speed);
+ raf=requestAnimationFrame(loop)};
+const start=async()=>{
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say(t('g_nocam'));return}
+ btn.textContent=t('g_load');
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{width:320,height:240,facingMode:'user'},audio:false})}
+ catch(e){btn.textContent=label();say(e&&e.name==='NotAllowedError'?t('g_blocked'):t('g_fail'));return}
+ try{if(!lm){const v=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
+  const fs=await v.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+  lm=await v.HandLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',delegate:'GPU'},runningMode:'VIDEO',numHands:1})}}
+ catch(e){stream.getTracks().forEach(t=>t.stop());stream=null;btn.textContent=label();say(t('g_model'));return}
+ vid.srcObject=stream;await vid.play();
+ running=true;box.classList.add('on');btn.setAttribute('aria-pressed','true');btn.textContent=t('g_stop');msg.textContent=hint();loop()};
+btn.addEventListener('click',()=>running?stop():start());
+addEventListener('langchange',()=>{btn.textContent=running?t('g_stop'):label()});
+}
+</script>
+</body>
+</html>
