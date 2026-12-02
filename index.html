@@ -217,8 +217,8 @@ en:{nav_scan:"Alomat scan",nav_proj:"Projects",nav_contact:"Contact",name:"Ergas
   ["ESP32 Smart Scale","IoT scale: a load cell weighs fresh products, the web interface prices them by the kilo and keeps a running cart."]],
  on_gh:"on GitHub",priv1:"Private client repository, demo on request",priv2:"VoiceInsight AI project",
  g_btn:"Scroll with hand",g_stop:"Stop hand scroll",g_load:"Loading…",g_close:"Close",g_start:"Starting camera…",
- g_hint:"Keep your open hand in view. Flick it up quickly to scroll up, flick it down quickly to scroll down. Slow moves are ignored; a fist stops.",
- g_fist:["Fist","paused"],g_up:["Fast up","scrolling up"],g_down:["Fast down","scrolling down"],g_mid:["Slow move","ignored"],
+ g_hint:"Keep your open hand in view. Flick it up quickly to scroll down, flick it down quickly to scroll up, like pushing the page. Slow moves are ignored; a fist stops.",
+ g_fist:["Fist","paused"],g_up:["Fast up","scrolling down"],g_down:["Fast down","scrolling up"],g_mid:["Slow move","ignored"],
  g_nocam:"This page cannot use the camera here. Open the site on its own web address in Chrome to use hand scrolling.",
  g_blocked:"Camera access was blocked. The claude.ai preview does not allow cameras: open the site on its own web address and allow the camera.",
  g_fail:"Could not start the camera on this device.",g_model:"The hand-tracking model could not load here. It works when the site is opened on its own web address."},
@@ -241,8 +241,8 @@ uz:{nav_scan:"Alomat skaneri",nav_proj:"Loyihalar",nav_contact:"Aloqa",name:"Erg
   ["ESP32 aqlli tarozi","IoT tarozi: sensor yangi mahsulotlarni tortadi, veb-interfeys kilogramm narxi bo‘yicha hisoblab, savatni yuritadi."]],
  on_gh:"GitHub’da",priv1:"Mijozning yopiq repozitoriyasi, demo so‘rov bo‘yicha",priv2:"VoiceInsight AI loyihasi",
  g_btn:"Qo‘l bilan aylantirish",g_stop:"To‘xtatish",g_load:"Yuklanmoqda…",g_close:"Yopish",g_start:"Kamera yoqilmoqda…",
- g_hint:"Ochiq kaftingizni kamerada ushlang. Tez yuqoriga silkitsangiz yuqoriga, tez pastga silkitsangiz pastga aylanadi. Sekin harakat hisobga olinmaydi, musht to‘xtatadi.",
- g_fist:["Musht","to‘xtatildi"],g_up:["Tez yuqoriga","yuqoriga aylanmoqda"],g_down:["Tez pastga","pastga aylanmoqda"],g_mid:["Sekin harakat","hisobga olinmadi"],
+ g_hint:"Ochiq kaftingizni kamerada ushlang. Tez yuqoriga silkitsangiz sahifa pastga, tez pastga silkitsangiz yuqoriga aylanadi. Sekin harakat hisobga olinmaydi, musht to‘xtatadi.",
+ g_fist:["Musht","to‘xtatildi"],g_up:["Tez yuqoriga","pastga aylanmoqda"],g_down:["Tez pastga","yuqoriga aylanmoqda"],g_mid:["Sekin harakat","hisobga olinmadi"],
  g_nocam:"Bu sahifa bu yerda kamerani ishlata olmaydi. Qo‘l bilan aylantirish uchun saytni o‘z manzilida Chrome’da oching.",
  g_blocked:"Kameraga ruxsat berilmadi. claude.ai ko‘rinishi kamerani ruxsat etmaydi: saytni o‘z manzilida ochib, kameraga ruxsat bering.",
  g_fail:"Bu qurilmada kamerani yoqib bo‘lmadi.",g_model:"Qo‘lni kuzatish modeli bu yerda yuklanmadi. Sayt o‘z manzilida ochilganda ishlaydi."},
@@ -265,8 +265,8 @@ ru:{nav_scan:"Скан Alomat",nav_proj:"Проекты",nav_contact:"Конта
   ["Умные весы на ESP32","IoT-весы: датчик взвешивает свежие продукты, веб-интерфейс считает цену за килограмм и ведёт корзину."]],
  on_gh:"на GitHub",priv1:"Закрытый репозиторий клиента, демо по запросу",priv2:"Проект VoiceInsight AI",
  g_btn:"Листать рукой",g_stop:"Остановить",g_load:"Загрузка…",g_close:"Закрыть",g_start:"Включаю камеру…",
- g_hint:"Держите открытую ладонь в кадре. Быстрый взмах вверх листает вверх, быстрый взмах вниз листает вниз. Медленные движения не учитываются, кулак останавливает.",
- g_fist:["Кулак","пауза"],g_up:["Быстро вверх","листаю вверх"],g_down:["Быстро вниз","листаю вниз"],g_mid:["Медленно","не учитывается"],
+ g_hint:"Держите открытую ладонь в кадре. Быстрый взмах вверх листает вниз, быстрый взмах вниз листает вверх, как будто толкаете страницу. Медленные движения не учитываются, кулак останавливает.",
+ g_fist:["Кулак","пауза"],g_up:["Быстро вверх","листаю вниз"],g_down:["Быстро вниз","листаю вверх"],g_mid:["Медленно","не учитывается"],
  g_nocam:"Здесь страница не может использовать камеру. Откройте сайт по его собственному адресу в Chrome.",
  g_blocked:"Доступ к камере заблокирован. Предпросмотр claude.ai не разрешает камеру: откройте сайт по его адресу и разрешите камеру.",
  g_fail:"Не удалось включить камеру на этом устройстве.",g_model:"Модель отслеживания руки здесь не загрузилась. Она работает, когда сайт открыт по своему адресу."}
@@ -408,7 +408,7 @@ const loop=()=>{
    else{
     const dir=vy<-TH?-1:vy>TH?1:0;
     if(dir&&!(dir===-lockDir&&now<lockUntil)){
-     vel+=dir*K*Math.min(3,Math.abs(vy)/TH)*.5;vel=Math.max(-90,Math.min(90,vel));
+     vel-=dir*K*Math.min(3,Math.abs(vy)/TH)*.5;vel=Math.max(-90,Math.min(90,vel));
      lockDir=dir;lockUntil=now+600;
      mm(dir<0?'g_up':'g_down')}
     else if(!dir&&Math.abs(vel)<1)mm('g_mid')}
