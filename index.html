@@ -456,7 +456,7 @@ const hint=()=>t('g_hint');const mm=(k)=>{const [a,b]=t(k);msg.innerHTML='<b>'+a
 /* touch-style drag: the page follows the fingertips like a finger dragging a table on a touchscreen.
    Only the five fingertip points (4, 8, 12, 16, 20) are tracked; the page moves only while at least one
    fingertip moves faster than the threshold, so slow moves (bringing the hand back) are ignored. */
-const TIPS=[4,8,12,16,20],TH=.55,GAIN=2.2,FRICTION=.92;
+const TIPS=[4,8,12,16,20],TH=.605,GAIN=2.2,FRICTION=.92;
 let prev=null,prevT=0,vel=0,lockDir=0,lockUntil=0;
 const loop=()=>{
  if(!running)return;
