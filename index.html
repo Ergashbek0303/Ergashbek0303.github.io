@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07090b">
 <title>Ergashbek Baxtiyorov</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -114,6 +115,48 @@ footer p{color:#c9d1d8;max-width:60ch}
 @media(max-width:520px){#ghelp{bottom:auto;top:70px}}
 #gnote{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:41;max-width:min(92vw,520px);background:#0b0d0f;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;display:none}
 #gnote.on{display:block}
+
+/* ---- phone version ---- */
+.menu{display:none;width:44px;height:40px;border:1px solid #4a535b;border-radius:8px;background:transparent;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:pointer;flex:none}
+.menu i{display:block;width:18px;height:2px;background:var(--ink);border-radius:2px;transition:transform .2s,opacity .2s}
+.menu[aria-expanded=true] i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu[aria-expanded=true] i:nth-child(2){opacity:0}
+.menu[aria-expanded=true] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+#sheet{position:fixed;left:0;right:0;top:57px;z-index:29;background:rgba(7,9,11,.97);border-bottom:1px solid var(--line);padding:8px max(16px,env(safe-area-inset-left)) 18px;display:flex;flex-direction:column}
+#sheet[hidden]{display:none}
+#sheet a{font:600 20px "Inter Tight",sans-serif;text-decoration:none;padding:14px 0;border-bottom:1px solid var(--line)}
+#sheet .lang.m{margin-top:16px;align-self:stretch}
+#sheet .lang.m button{flex:1;min-height:44px;font-size:14px}
+.dots{display:none;position:absolute;left:0;right:0;bottom:8px;justify-content:center;gap:6px}
+.dots i{width:6px;height:6px;border-radius:50%;background:#343b42;transition:background .2s,width .2s}
+.dots i.on{background:var(--red);width:18px;border-radius:3px}
+.pnav{display:none}
+.mbar{display:none}
+@media(max-width:760px),(pointer:coarse) and (max-width:1000px){
+ .menu{display:flex}
+ nav .lang,#gbtn,nav a{display:none}
+ nav .wrap{padding-top:max(10px,env(safe-area-inset-top))}
+}
+@media(pointer:coarse){#gbtn{display:none}}
+.portrait .dots{display:flex}
+.portrait .hud{bottom:28px}
+@media(max-width:760px){
+ #story{height:620svh}
+ .band{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+ h2{font-size:30px;margin-bottom:16px}
+ .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -16px;padding:4px 16px 8px;scrollbar-width:none;perspective:none}
+ .grid::-webkit-scrollbar{display:none}
+ .proj{flex:0 0 86%;scroll-snap-align:center;min-height:250px}
+ .pnav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:12px;font:600 14px "Chakra Petch",sans-serif;color:var(--soft)}
+ .pnav .gbtn{width:44px;min-height:44px;font-size:22px;padding:0}
+ .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:25;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(7,9,11,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s}
+ .mbar.on{transform:none}
+ .mbar .btn{flex:1;justify-content:center;min-height:46px;padding:0 10px;font-size:14px}
+ .mbar .btn.red{flex:1.4}
+ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+ .contact .btn{flex:1 1 100%;justify-content:center}
+ #cam{width:150px;bottom:calc(16px + env(safe-area-inset-bottom))}
+}
 @keyframes blink{50%{opacity:.25}}
 @keyframes scan{to{top:62%}}
 @keyframes drip{from{transform:scaleY(.2);transform-origin:top}to{transform:scaleY(1);transform-origin:top}}
@@ -152,7 +195,12 @@ footer p{color:#c9d1d8;max-width:60ch}
   <a href="#story" data-i="nav_scan"></a><a href="#projects" data-i="nav_proj"></a><a href="#contact" data-i="nav_contact"></a>
   <div class="lang" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="uz">UZ</button><button type="button" data-l="ru">RU</button></div>
   <button class="gbtn" id="gbtn" type="button" aria-pressed="false" data-i="g_btn"></button>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="sheet" data-ia="m_open"><i></i><i></i><i></i></button>
 </div></nav>
+<div id="sheet" hidden>
+  <a href="#story" data-i="nav_scan"></a><a href="#projects" data-i="nav_proj"></a><a href="#contact" data-i="nav_contact"></a>
+  <div class="lang m" role="group" aria-label="Language"><button type="button" data-l="en">English</button><button type="button" data-l="uz">O‘zbekcha</button><button type="button" data-l="ru">Русский</button></div>
+</div>
 <div id="cam" aria-live="polite"><div class="view"><video id="vid" playsinline muted></video><canvas id="hc"></canvas><div class="spd"><i id="spd"></i></div></div><div class="msg" id="gmsg" data-i="g_start"></div></div>
 <div id="ghelp" role="dialog" aria-labelledby="ghh"><h3 id="ghh" data-i="h_title"></h3>
 <svg id="hdemo" viewBox="0 0 280 160" aria-hidden="true">
@@ -200,6 +248,7 @@ footer p{color:#c9d1d8;max-width:60ch}
   </div>
 
   <div class="hud" id="hud"></div>
+  <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="done-note" id="dn" data-i="dn"></div>
   <div class="cue" id="cue"><span data-i="cue"></span><i></i></div>
  </div>
@@ -208,8 +257,10 @@ footer p{color:#c9d1d8;max-width:60ch}
 <section class="band" id="projects"><div class="wrap">
   <h2 data-i="h_proj"></h2>
   <div class="grid" id="proj"></div>
+  <div class="pnav"><button class="gbtn" id="pprev" type="button" aria-label="Previous project">‹</button><span id="pcount"></span><button class="gbtn" id="pnext" type="button" aria-label="Next project">›</button></div>
 </div></section>
 
+<div class="mbar" id="mbar"><a class="btn red" href="mailto:ergshbek2004@gmail.com" data-i="m_email"></a><a class="btn" href="https://github.com/Ergashbek0303">GitHub</a><a class="btn" href="https://www.linkedin.com/in/ergashbek-baxtiyorov-ab6791352">LinkedIn</a></div>
 <footer class="band" id="contact"><div class="wrap">
   <h2 data-i="h_contact"></h2>
   <p data-i="p_contact"></p>
@@ -226,14 +277,14 @@ footer p{color:#c9d1d8;max-width:60ch}
 <script>
 /* translations: English, Uzbek (Latin), Russian */
 window.I18N={
-en:{h_title:"How hand scrolling works",d_up:"Fast flick <b>up</b> → page scrolls <b>down</b>",d_down:"Fast flick <b>down</b> → page scrolls <b>up</b>",d_slow:"Slow return → <b>ignored</b>",d_fist:"Fist → <b>stop</b>",h1:"Keep your open hand in the camera view, 40–60 cm from the screen.",h_ok:"Got it",nav_scan:"Alomat scan",nav_proj:"Projects",nav_contact:"Contact",name:"Ergashbek Baxtiyorov",tag:"AI/ML Engineer · builder of Alomat, a voice AI for Uzbek",
+en:{m_open:"Open menu",m_email:"Email me",h_title:"How hand scrolling works",d_up:"Fast flick <b>up</b> → page scrolls <b>down</b>",d_down:"Fast flick <b>down</b> → page scrolls <b>up</b>",d_slow:"Slow return → <b>ignored</b>",d_fist:"Fist → <b>stop</b>",h1:"Keep your open hand in the camera view, 40–60 cm from the screen.",h_ok:"Got it",nav_scan:"Alomat scan",nav_proj:"Projects",nav_contact:"Contact",name:"Ergashbek Baxtiyorov",tag:"AI/ML Engineer · builder of Alomat, a voice AI for Uzbek",
  story:"Alomat scans Ergashbek's profile",alt:"Portrait of Ergashbek Baxtiyorov",tid:"Target: Ergashbek Baxtiyorov · identity confirmed",vin:"Voice input",q:"“Alomat, scan this person”",ok:"Wake word detected. Starting profile scan.",
  dn:"Scan complete · scroll on for projects",cue:"Scroll to call Alomat",st:["offline","listening","scanning","scan complete"],
  h_proj:"Projects Alomat found",h_contact:"Let's build a voice for your product",p_contact:"Looking for an engineer for LLM agents, speech AI or an AI backend? Write to me and I'll reply within a day.",
  copy:"Copy email",copied:"Email copied",foot:"© 2026 Ergashbek Baxtiyorov · Tashkent, Uzbekistan",
  cards:[["Identity","Ergashbek Baxtiyorov · Tashkent, Uzbekistan · B.Sc. Computer Science, Inha University in Tashkent, 2025"],
   ["Role","AI/ML Engineer: speech AI for Uzbek and Russian, LLM agents, OCR and computer vision"],
-  ["Experience","Ovozify Labs: AI Engineer, Uzbek speech recognition, Dec 2025 – Aug 2026. Expert Group: contract engineer for Expert CRM, Jul – Aug 2026"],
+  ["Experience","Ovozify Labs: AI Engineer, Uzbek speech recognition, Dec 2025 – Aug 2026. Expert Group: contract engineer for Expert CRM (expert-group.uz), Jul – Aug 2026"],
   ["Shipped","A voice agent that answers a clinic's calls in Uzbek and transfers callers to an operator. Offline invoice OCR with Qwen3-VL"],
   ["Skills","Python · PyTorch · Hugging Face · Whisper · OpenAI and Claude APIs · FastAPI · PostgreSQL · Docker"],
   ["Contact","ergshbek2004@gmail.com · github.com/Ergashbek0303 · open to remote AI/ML roles"]],
@@ -243,21 +294,21 @@ en:{h_title:"How hand scrolling works",d_up:"Fast flick <b>up</b> → page scrol
   ["Call analytics","AI call analysis for a contact center: speech recognition plus LLM speaker identification, sentiment, topics and summaries."],
   ["Face recognition attendance","Attendance system that detects and recognises faces on GPU with YOLOv8 and FaceNet."],
   ["ESP32 Smart Scale","IoT scale: a load cell weighs fresh products, the web interface prices them by the kilo and keeps a running cart."]],
- on_gh:"on GitHub",priv1:"Private client repository, demo on request",priv2:"VoiceInsight AI project",
+ on_gh:"on GitHub",live:"live site",priv1:"Private client repository, demo on request",priv2:"VoiceInsight AI project",
  g_btn:"Scroll with hand",g_stop:"Stop hand scroll",g_load:"Loading…",g_close:"Close",g_start:"Starting camera…",
  g_hint:"Drag the page with your fingertips, like a touchscreen: move them up quickly to scroll down, down quickly to scroll up. Slow moves are ignored; a fist stops.",
  g_fist:["Fist","paused"],g_up:["Fingers up","dragging page down"],g_down:["Fingers down","dragging page up"],g_mid:["Slow move","ignored"],
  g_nocam:"This page cannot use the camera here. Open the site on its own web address in Chrome to use hand scrolling.",
  g_blocked:"Camera access was blocked. The claude.ai preview does not allow cameras: open the site on its own web address and allow the camera.",
  g_fail:"Could not start the camera on this device.",g_model:"The hand-tracking model could not load here. It works when the site is opened on its own web address."},
-uz:{h_title:"Qo‘l bilan aylantirish qanday ishlaydi",d_up:"Tez <b>yuqoriga</b> silkitish → sahifa <b>pastga</b>",d_down:"Tez <b>pastga</b> silkitish → sahifa <b>yuqoriga</b>",d_slow:"Sekin qaytarish → <b>hisobga olinmaydi</b>",d_fist:"Musht → <b>to‘xtash</b>",h1:"Ochiq kaftingizni kamerada, ekrandan 40–60 sm uzoqlikda ushlang.",h_ok:"Tushunarli",nav_scan:"Alomat skaneri",nav_proj:"Loyihalar",nav_contact:"Aloqa",name:"Ergashbek Baxtiyorov",tag:"AI/ML muhandisi · o‘zbek tili uchun ovozli AI — Alomat yaratuvchisi",
+uz:{m_open:"Menyuni ochish",m_email:"Email yozish",h_title:"Qo‘l bilan aylantirish qanday ishlaydi",d_up:"Tez <b>yuqoriga</b> silkitish → sahifa <b>pastga</b>",d_down:"Tez <b>pastga</b> silkitish → sahifa <b>yuqoriga</b>",d_slow:"Sekin qaytarish → <b>hisobga olinmaydi</b>",d_fist:"Musht → <b>to‘xtash</b>",h1:"Ochiq kaftingizni kamerada, ekrandan 40–60 sm uzoqlikda ushlang.",h_ok:"Tushunarli",nav_scan:"Alomat skaneri",nav_proj:"Loyihalar",nav_contact:"Aloqa",name:"Ergashbek Baxtiyorov",tag:"AI/ML muhandisi · o‘zbek tili uchun ovozli AI — Alomat yaratuvchisi",
  story:"Alomat Ergashbekning profilini skanerlaydi",alt:"Ergashbek Baxtiyorov portreti",tid:"Nishon: Ergashbek Baxtiyorov · shaxs tasdiqlandi",vin:"Ovozli buyruq",q:"“Alomat, bu odamni skanerla”",ok:"Uyg‘otish so‘zi aniqlandi. Profil skaneri boshlanmoqda.",
  dn:"Skaner tugadi · loyihalar uchun pastga suring",cue:"Alomatni chaqirish uchun pastga suring",st:["o‘chiq","tinglamoqda","skanerlamoqda","skaner tugadi"],
  h_proj:"Alomat topgan loyihalar",h_contact:"Mahsulotingizga ovoz beraylik",p_contact:"LLM agentlar, nutq AI yoki AI backend bo‘yicha muhandis kerakmi? Yozing, bir kun ichida javob beraman.",
  copy:"Emailni nusxalash",copied:"Email nusxalandi",foot:"© 2026 Ergashbek Baxtiyorov · Toshkent, O‘zbekiston",
  cards:[["Shaxs","Ergashbek Baxtiyorov · Toshkent, O‘zbekiston · Kompyuter fanlari bakalavri, Toshkentdagi Inha universiteti, 2025"],
   ["Lavozim","AI/ML muhandisi: o‘zbek va rus tillari uchun nutq AI, LLM agentlar, OCR va kompyuter ko‘rish"],
-  ["Tajriba","Ovozify Labs: AI muhandisi, o‘zbek nutqini tanish, 2025-yil dekabr – 2026-yil avgust. Expert Group: Expert CRM bo‘yicha shartnoma asosidagi muhandis, 2026-yil iyul – avgust"],
+  ["Tajriba","Ovozify Labs: AI muhandisi, o‘zbek nutqini tanish, 2025-yil dekabr – 2026-yil avgust. Expert Group: Expert CRM (expert-group.uz) bo‘yicha shartnoma asosidagi muhandis, 2026-yil iyul – avgust"],
   ["Ishga tushirilgan","Klinika qo‘ng‘iroqlariga o‘zbek tilida javob beradigan va qo‘ng‘iroqni operatorga yo‘naltiradigan ovozli agent. Qwen3-VL bilan offline nakladnoy OCR"],
   ["Ko‘nikmalar","Python · PyTorch · Hugging Face · Whisper · OpenAI va Claude API · FastAPI · PostgreSQL · Docker"],
   ["Aloqa","ergshbek2004@gmail.com · github.com/Ergashbek0303 · masofaviy AI/ML ishlariga ochiqman"]],
@@ -267,21 +318,21 @@ uz:{h_title:"Qo‘l bilan aylantirish qanday ishlaydi",d_up:"Tez <b>yuqoriga</b>
   ["Qo‘ng‘iroqlar tahlili","Call-markaz uchun AI tahlil: nutqni tanish va LLM yordamida so‘zlovchini aniqlash, kayfiyat, mavzular va xulosalar."],
   ["Yuzni tanish orqali davomat","YOLOv8 va FaceNet yordamida GPU’da yuzlarni aniqlab, tanib oladigan davomat tizimi."],
   ["ESP32 aqlli tarozi","IoT tarozi: sensor yangi mahsulotlarni tortadi, veb-interfeys kilogramm narxi bo‘yicha hisoblab, savatni yuritadi."]],
- on_gh:"GitHub’da",priv1:"Mijozning yopiq repozitoriyasi, demo so‘rov bo‘yicha",priv2:"VoiceInsight AI loyihasi",
+ on_gh:"GitHub’da",live:"jonli sayt",priv1:"Mijozning yopiq repozitoriyasi, demo so‘rov bo‘yicha",priv2:"VoiceInsight AI loyihasi",
  g_btn:"Qo‘l bilan aylantirish",g_stop:"To‘xtatish",g_load:"Yuklanmoqda…",g_close:"Yopish",g_start:"Kamera yoqilmoqda…",
  g_hint:"Sahifani sensorli ekrandagidek barmoq uchlari bilan suring: tez yuqoriga — pastga, tez pastga — yuqoriga aylanadi. Sekin harakat hisobga olinmaydi, musht to‘xtatadi.",
  g_fist:["Musht","to‘xtatildi"],g_up:["Barmoqlar yuqoriga","sahifa pastga"],g_down:["Barmoqlar pastga","sahifa yuqoriga"],g_mid:["Sekin harakat","hisobga olinmadi"],
  g_nocam:"Bu sahifa bu yerda kamerani ishlata olmaydi. Qo‘l bilan aylantirish uchun saytni o‘z manzilida Chrome’da oching.",
  g_blocked:"Kameraga ruxsat berilmadi. claude.ai ko‘rinishi kamerani ruxsat etmaydi: saytni o‘z manzilida ochib, kameraga ruxsat bering.",
  g_fail:"Bu qurilmada kamerani yoqib bo‘lmadi.",g_model:"Qo‘lni kuzatish modeli bu yerda yuklanmadi. Sayt o‘z manzilida ochilganda ishlaydi."},
-ru:{h_title:"Как листать рукой",d_up:"Быстрый взмах <b>вверх</b> → страница <b>вниз</b>",d_down:"Быстрый взмах <b>вниз</b> → страница <b>вверх</b>",d_slow:"Медленный возврат → <b>не учитывается</b>",d_fist:"Кулак → <b>стоп</b>",h1:"Держите открытую ладонь в кадре, в 40–60 см от экрана.",h_ok:"Понятно",nav_scan:"Скан Alomat",nav_proj:"Проекты",nav_contact:"Контакты",name:"Эргашбек Бахтиёров",tag:"AI/ML-инженер · создатель Alomat, голосового ИИ для узбекского языка",
+ru:{m_open:"Открыть меню",m_email:"Написать",h_title:"Как листать рукой",d_up:"Быстрый взмах <b>вверх</b> → страница <b>вниз</b>",d_down:"Быстрый взмах <b>вниз</b> → страница <b>вверх</b>",d_slow:"Медленный возврат → <b>не учитывается</b>",d_fist:"Кулак → <b>стоп</b>",h1:"Держите открытую ладонь в кадре, в 40–60 см от экрана.",h_ok:"Понятно",nav_scan:"Скан Alomat",nav_proj:"Проекты",nav_contact:"Контакты",name:"Эргашбек Бахтиёров",tag:"AI/ML-инженер · создатель Alomat, голосового ИИ для узбекского языка",
  story:"Alomat сканирует профиль Эргашбека",alt:"Портрет Эргашбека Бахтиёрова",tid:"Цель: Эргашбек Бахтиёров · личность подтверждена",vin:"Голосовая команда",q:"«Alomat, просканируй этого человека»",ok:"Слово активации распознано. Запускаю сканирование профиля.",
  dn:"Сканирование завершено · листайте дальше к проектам",cue:"Прокрутите, чтобы вызвать Alomat",st:["выключен","слушает","сканирует","готово"],
  h_proj:"Проекты, которые нашёл Alomat",h_contact:"Давайте дадим голос вашему продукту",p_contact:"Нужен инженер по LLM-агентам, речевому ИИ или AI-бэкенду? Напишите мне, отвечу в течение дня.",
  copy:"Скопировать email",copied:"Email скопирован",foot:"© 2026 Эргашбек Бахтиёров · Ташкент, Узбекистан",
  cards:[["Личность","Эргашбек Бахтиёров · Ташкент, Узбекистан · бакалавр компьютерных наук, Университет Инха в Ташкенте, 2025"],
   ["Роль","AI/ML-инженер: речевой ИИ для узбекского и русского, LLM-агенты, OCR и компьютерное зрение"],
-  ["Опыт","Ovozify Labs: AI-инженер, распознавание узбекской речи, дек. 2025 – авг. 2026. Expert Group: инженер по контракту, Expert CRM, июль – авг. 2026"],
+  ["Опыт","Ovozify Labs: AI-инженер, распознавание узбекской речи, дек. 2025 – авг. 2026. Expert Group: инженер по контракту, Expert CRM (expert-group.uz), июль – авг. 2026"],
   ["Внедрено","Голосовой агент, который отвечает на звонки клиники на узбекском и переводит звонящих на оператора. Офлайн-OCR накладных на Qwen3-VL"],
   ["Навыки","Python · PyTorch · Hugging Face · Whisper · API OpenAI и Claude · FastAPI · PostgreSQL · Docker"],
   ["Контакты","ergshbek2004@gmail.com · github.com/Ergashbek0303 · открыт к удалённой работе в AI/ML"]],
@@ -291,7 +342,7 @@ ru:{h_title:"Как листать рукой",d_up:"Быстрый взмах <
   ["Аналитика звонков","ИИ-анализ звонков для колл-центра: распознавание речи и LLM для определения говорящих, тональности, тем и кратких итогов."],
   ["Учёт посещаемости по лицу","Система посещаемости, которая находит и распознаёт лица на GPU с YOLOv8 и FaceNet."],
   ["Умные весы на ESP32","IoT-весы: датчик взвешивает свежие продукты, веб-интерфейс считает цену за килограмм и ведёт корзину."]],
- on_gh:"на GitHub",priv1:"Закрытый репозиторий клиента, демо по запросу",priv2:"Проект VoiceInsight AI",
+ on_gh:"на GitHub",live:"сайт",priv1:"Закрытый репозиторий клиента, демо по запросу",priv2:"Проект VoiceInsight AI",
  g_btn:"Листать рукой",g_stop:"Остановить",g_load:"Загрузка…",g_close:"Закрыть",g_start:"Включаю камеру…",
  g_hint:"Тяните страницу кончиками пальцев, как на сенсорном экране: быстро вверх — листает вниз, быстро вниз — вверх. Медленные движения не учитываются, кулак останавливает.",
  g_fist:["Кулак","пауза"],g_up:["Пальцы вверх","тяну страницу вниз"],g_down:["Пальцы вниз","тяну страницу вверх"],g_mid:["Медленно","не учитывается"],
@@ -332,7 +383,7 @@ const scan=document.getElementById('scan'),brk=document.getElementById('brk'),ti
 const stage=document.getElementById('stage');let mode='wide';
 const setMode=()=>{const w=innerWidth,h=innerHeight;mode=(w<1000&&w/h<1.15)||w<640?'portrait':(h<600||w<1000)?'land':'wide';stage.classList.toggle('single',mode!=='wide');stage.classList.toggle('portrait',mode==='portrait');stage.classList.toggle('land',mode==='land')};
 setMode();
-let last=-1;
+let last=-1;const dotEls=[...document.querySelectorAll('#dots i')],dotsBox=document.getElementById('dots');
 const render=()=>{
  const total=story.offsetHeight-innerHeight;
  const p=clamp((scrollY-story.offsetTop)/Math.max(1,total));
@@ -350,8 +401,8 @@ const render=()=>{
  mT.forEach(t=>t.style.opacity=seg(p,.3,.33));
  // 4 switch to HUD layout
  const tt=out3(seg(p,.32,.4));
- who.style.transform=mode==='portrait'?`translate(-50%,-50%) translateY(${-tt*8}svh) scale(${1-tt*.42})`:mode==='land'?`translate(calc(-50% + ${12*(1-tt)-22*tt}vw),-50%) scale(${1-tt*.1})`:`translate(calc(-50% + ${14*(1-tt)-24*tt}vw),-50%) scale(${1-tt*.12})`;
- hud.style.opacity=tt;hud.classList.toggle('on',tt>.5);
+ who.style.transform=mode==='portrait'?`translate(-50%,-50%) translateY(${-tt*6}svh) scale(${1-tt*.3})`:mode==='land'?`translate(calc(-50% + ${12*(1-tt)-22*tt}vw),-50%) scale(${1-tt*.1})`:`translate(calc(-50% + ${14*(1-tt)-24*tt}vw),-50%) scale(${1-tt*.12})`;
+ hud.style.opacity=tt;dotsBox.style.opacity=tt;hud.classList.toggle('on',tt>.5);
  scan.style.opacity=seg(p,.18,.22)*(p<.985?1:.3);brk.style.opacity=tid.style.opacity=seg(p,.3,.34);
  // 6 panels type out one by one
  const s0=.4,len=.097;
@@ -360,6 +411,7 @@ const render=()=>{
   if(mode!=='wide'&&k>=1&&i<5&&seg(p,s0+(i+1)*len,1)>0)c.classList.remove('done');
   cP[i].innerHTML=esc(txt.slice(0,n))+(k>0&&k<1?'<span class="c"></span>':'')});
  dn.style.opacity=seg(p,.985,1);
+ {const k=Math.max(0,Math.min(5,Math.floor((p-s0)/len)));dotEls.forEach((d,i)=>d.classList.toggle('on',p>=s0&&i===k))}
 };
 addEventListener('scroll',()=>requestAnimationFrame(render),{passive:true});
 addEventListener('resize',()=>{setMode();last=-1;render()});
@@ -369,12 +421,12 @@ render();
 const projects=[
  {tags:["Whisper","LLM","FastAPI","WebSockets"],url:"https://github.com/Ergashbek0303/voice_assistant",repo:"voice_assistant"},
  {tags:["C","ESP32","I2S","BLE"],url:"https://github.com/Ergashbek0303/wakeword",repo:"wakeword"},
- {tags:["Node.js","Qwen3-VL","PostgreSQL"],priv:"priv1"},
+ {tags:["Node.js","Qwen3-VL","PostgreSQL"],site:"https://expert-group.uz",siteLabel:"expert-group.uz",priv:"priv1"},
  {tags:["STT","LLM","MinIO"],priv:"priv2"},
  {tags:["YOLOv8","FaceNet","CUDA"]},
  {tags:["ESP32","HX711","C++"]}
 ];
-const drawProj=()=>{document.getElementById('proj').innerHTML=projects.map((p,i)=>{const [ti,de]=t('proj')[i];return `<article class="proj"><h3>${esc(ti)}</h3><p>${esc(de)}</p><div class="tags">${p.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>${p.url?`<a class="more" href="${esc(p.url)}">${esc(p.repo)} ${esc(t('on_gh'))} →</a>`:''}${p.priv?`<span class="priv">${esc(t(p.priv))}</span>`:''}</article>`}).join('')};drawProj();
+const drawProj=()=>{document.getElementById('proj').innerHTML=projects.map((p,i)=>{const [ti,de]=t('proj')[i];return `<article class="proj"><h3>${esc(ti)}</h3><p>${esc(de)}</p><div class="tags">${p.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div>${p.site?`<a class="more" href="${esc(p.site)}" target="_blank" rel="noopener">${esc(p.siteLabel)} · ${esc(t('live'))} ↗</a>`:''}${p.url?`<a class="more" href="${esc(p.url)}">${esc(p.repo)} ${esc(t('on_gh'))} →</a>`:''}${p.priv?`<span class="priv">${esc(t(p.priv))}</span>`:''}</article>`}).join('')};drawProj();
 if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduce){const g=document.getElementById('proj');
  g.addEventListener('pointermove',e=>{const c=e.target.closest('.proj');if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateX(${(-y*10).toFixed(2)}deg) rotateY(${(x*12).toFixed(2)}deg)`});
  g.addEventListener('pointerout',e=>{const c=e.target.closest('.proj');if(c&&!c.contains(e.relatedTarget))c.style.transform=''})}
@@ -506,6 +558,26 @@ const start=async()=>{
  running=true;prev=null;vel=0;box.classList.add('on');btn.setAttribute('aria-pressed','true');btn.textContent=t('g_stop');msg.textContent=hint();loop()};
 btn.addEventListener('click',()=>running?stop():start());
 addEventListener('langchange',()=>{btn.textContent=running?t('g_stop'):label()});
+}
+
+/* phone: menu sheet, project carousel, bottom contact bar */
+{
+const mb=document.getElementById('menu'),sh=document.getElementById('sheet');
+const setM=o=>{mb.setAttribute('aria-expanded',String(o));sh.hidden=!o};
+mb.addEventListener('click',()=>setM(sh.hidden));
+sh.addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')setM(false)});
+const g=document.getElementById('proj'),pc=document.getElementById('pcount');
+const cur=()=>{const c=[...g.children];if(!c.length)return 0;const mid=g.scrollLeft+g.clientWidth/2;let b=0,bd=1e9;c.forEach((el,i)=>{const d=Math.abs(el.offsetLeft+el.offsetWidth/2-mid);if(d<bd){bd=d;b=i}});return b};
+const upd=()=>{pc.textContent=`${cur()+1} / ${g.children.length}`};
+const go=d=>{const c=[...g.children],i=Math.max(0,Math.min(c.length-1,cur()+d));c[i].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',inline:'center',block:'nearest'})};
+document.getElementById('pprev').addEventListener('click',()=>go(-1));
+document.getElementById('pnext').addEventListener('click',()=>go(1));
+g.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});
+addEventListener('langchange',upd);upd();
+const bar=document.getElementById('mbar'),story=document.getElementById('story'),foot=document.getElementById('contact');
+const barUpd=()=>{const past=scrollY>story.offsetTop+story.offsetHeight-innerHeight*.9;const atFoot=foot.getBoundingClientRect().top<innerHeight*.75;bar.classList.toggle('on',past&&!atFoot)};
+addEventListener('scroll',()=>requestAnimationFrame(barUpd),{passive:true});barUpd();
 }
 </script>
 </body>
