@@ -131,6 +131,8 @@ footer p{color:#c9d1d8;max-width:60ch}
 .dots i{width:6px;height:6px;border-radius:50%;background:#343b42;transition:background .2s,width .2s}
 .dots i.on{background:var(--red);width:18px;border-radius:3px}
 .pnav{display:none}
+aiconnect-chat{--aic-accent:#e5322d;--aic-accent-ink:#fff}
+.askai{cursor:pointer}
 .mbar{display:none}
 @media(max-width:760px),(pointer:coarse) and (max-width:1000px){
  .menu{display:flex}
@@ -260,13 +262,14 @@ footer p{color:#c9d1d8;max-width:60ch}
   <div class="pnav"><button class="gbtn" id="pprev" type="button" aria-label="Previous project">‹</button><span id="pcount"></span><button class="gbtn" id="pnext" type="button" aria-label="Next project">›</button></div>
 </div></section>
 
-<div class="mbar" id="mbar"><a class="btn red" href="mailto:ergshbek2004@gmail.com" data-i="m_email"></a><a class="btn" href="https://github.com/Ergashbek0303">GitHub</a><a class="btn" href="https://www.linkedin.com/in/ergashbek-baxtiyorov-ab6791352">LinkedIn</a></div>
+<div class="mbar" id="mbar"><a class="btn red" href="mailto:ergashbek2004@gmail.com" data-i="m_email"></a><button class="btn askai" type="button" data-i="ask"></button><a class="btn" href="https://github.com/Ergashbek0303">GitHub</a><a class="btn" href="https://www.linkedin.com/in/ergashbek-baxtiyorov-ab6791352">LinkedIn</a></div>
 <footer class="band" id="contact"><div class="wrap">
   <h2 data-i="h_contact"></h2>
   <p data-i="p_contact"></p>
   <div class="contact">
-    <a class="btn red" href="mailto:ergshbek2004@gmail.com">ergshbek2004@gmail.com</a>
+    <a class="btn red" href="mailto:ergashbek2004@gmail.com">ergashbek2004@gmail.com</a>
     <button class="btn" id="copy" type="button" data-i="copy"></button>
+    <button class="btn askai" type="button" data-i="ask"></button>
     <a class="btn" href="https://github.com/Ergashbek0303">GitHub</a>
     <a class="btn" href="https://www.linkedin.com/in/ergashbek-baxtiyorov-ab6791352">LinkedIn</a>
     <span class="copied" id="copied" aria-live="polite"></span>
@@ -277,7 +280,7 @@ footer p{color:#c9d1d8;max-width:60ch}
 <script>
 /* translations: English, Uzbek (Latin), Russian */
 window.I18N={
-en:{m_open:"Open menu",m_email:"Email me",h_title:"How hand scrolling works",d_up:"Fast flick <b>up</b> → page scrolls <b>down</b>",d_down:"Fast flick <b>down</b> → page scrolls <b>up</b>",d_slow:"Slow return → <b>ignored</b>",d_fist:"Fist → <b>stop</b>",h1:"Keep your open hand in the camera view, 40–60 cm from the screen.",h_ok:"Got it",nav_scan:"Alomat scan",nav_proj:"Projects",nav_contact:"Contact",name:"Ergashbek Baxtiyorov",tag:"AI/ML Engineer · builder of Alomat, a voice AI for Uzbek",
+en:{ask:"Ask Alomat",m_open:"Open menu",m_email:"Email me",h_title:"How hand scrolling works",d_up:"Fast flick <b>up</b> → page scrolls <b>down</b>",d_down:"Fast flick <b>down</b> → page scrolls <b>up</b>",d_slow:"Slow return → <b>ignored</b>",d_fist:"Fist → <b>stop</b>",h1:"Keep your open hand in the camera view, 40–60 cm from the screen.",h_ok:"Got it",nav_scan:"Alomat scan",nav_proj:"Projects",nav_contact:"Contact",name:"Ergashbek Baxtiyorov",tag:"AI/ML Engineer · builder of Alomat, a voice AI for Uzbek",
  story:"Alomat scans Ergashbek's profile",alt:"Portrait of Ergashbek Baxtiyorov",tid:"Target: Ergashbek Baxtiyorov · identity confirmed",vin:"Voice input",q:"“Alomat, scan this person”",ok:"Wake word detected. Starting profile scan.",
  dn:"Scan complete · scroll on for projects",cue:"Scroll to call Alomat",st:["offline","listening","scanning","scan complete"],
  h_proj:"Projects Alomat found",h_contact:"Let's build a voice for your product",p_contact:"Looking for an engineer for LLM agents, speech AI or an AI backend? Write to me and I'll reply within a day.",
@@ -287,7 +290,7 @@ en:{m_open:"Open menu",m_email:"Email me",h_title:"How hand scrolling works",d_u
   ["Experience","Ovozify Labs: AI Engineer, Uzbek speech recognition, Dec 2025 – Aug 2026. Expert Group: contract engineer for Expert CRM (expert-group.uz), Jul – Aug 2026"],
   ["Shipped","A voice agent that answers a clinic's calls in Uzbek and transfers callers to an operator. Offline invoice OCR with Qwen3-VL"],
   ["Skills","Python · PyTorch · Hugging Face · Whisper · OpenAI and Claude APIs · FastAPI · PostgreSQL · Docker"],
-  ["Contact","ergshbek2004@gmail.com · github.com/Ergashbek0303 · open to remote AI/ML roles"]],
+  ["Contact","ergashbek2004@gmail.com · github.com/Ergashbek0303 · open to remote AI/ML roles"]],
  proj:[["Clinic voice agent","Answers a clinic's phone calls in Uzbek, gives information about the clinic and transfers callers to a human operator when needed."],
   ["Alomat wake word on ESP32","The custom wake word \"Alomat\" for a hardware voice assistant: INMP441 microphone, MAX98357A speaker, Bluetooth audio between two ESP32 boards."],
   ["Expert CRM","CRM, online shop and Telegram bot for a retailer with a central warehouse, with offline invoice OCR by a local vision model."],
@@ -301,7 +304,7 @@ en:{m_open:"Open menu",m_email:"Email me",h_title:"How hand scrolling works",d_u
  g_nocam:"This page cannot use the camera here. Open the site on its own web address in Chrome to use hand scrolling.",
  g_blocked:"Camera access was blocked. The claude.ai preview does not allow cameras: open the site on its own web address and allow the camera.",
  g_fail:"Could not start the camera on this device.",g_model:"The hand-tracking model could not load here. It works when the site is opened on its own web address."},
-uz:{m_open:"Menyuni ochish",m_email:"Email yozish",h_title:"Qo‘l bilan aylantirish qanday ishlaydi",d_up:"Tez <b>yuqoriga</b> silkitish → sahifa <b>pastga</b>",d_down:"Tez <b>pastga</b> silkitish → sahifa <b>yuqoriga</b>",d_slow:"Sekin qaytarish → <b>hisobga olinmaydi</b>",d_fist:"Musht → <b>to‘xtash</b>",h1:"Ochiq kaftingizni kamerada, ekrandan 40–60 sm uzoqlikda ushlang.",h_ok:"Tushunarli",nav_scan:"Alomat skaneri",nav_proj:"Loyihalar",nav_contact:"Aloqa",name:"Ergashbek Baxtiyorov",tag:"AI/ML muhandisi · o‘zbek tili uchun ovozli AI — Alomat yaratuvchisi",
+uz:{ask:"Alomatdan so‘rash",m_open:"Menyuni ochish",m_email:"Email yozish",h_title:"Qo‘l bilan aylantirish qanday ishlaydi",d_up:"Tez <b>yuqoriga</b> silkitish → sahifa <b>pastga</b>",d_down:"Tez <b>pastga</b> silkitish → sahifa <b>yuqoriga</b>",d_slow:"Sekin qaytarish → <b>hisobga olinmaydi</b>",d_fist:"Musht → <b>to‘xtash</b>",h1:"Ochiq kaftingizni kamerada, ekrandan 40–60 sm uzoqlikda ushlang.",h_ok:"Tushunarli",nav_scan:"Alomat skaneri",nav_proj:"Loyihalar",nav_contact:"Aloqa",name:"Ergashbek Baxtiyorov",tag:"AI/ML muhandisi · o‘zbek tili uchun ovozli AI — Alomat yaratuvchisi",
  story:"Alomat Ergashbekning profilini skanerlaydi",alt:"Ergashbek Baxtiyorov portreti",tid:"Nishon: Ergashbek Baxtiyorov · shaxs tasdiqlandi",vin:"Ovozli buyruq",q:"“Alomat, bu odamni skanerla”",ok:"Uyg‘otish so‘zi aniqlandi. Profil skaneri boshlanmoqda.",
  dn:"Skaner tugadi · loyihalar uchun pastga suring",cue:"Alomatni chaqirish uchun pastga suring",st:["o‘chiq","tinglamoqda","skanerlamoqda","skaner tugadi"],
  h_proj:"Alomat topgan loyihalar",h_contact:"Mahsulotingizga ovoz beraylik",p_contact:"LLM agentlar, nutq AI yoki AI backend bo‘yicha muhandis kerakmi? Yozing, bir kun ichida javob beraman.",
@@ -311,7 +314,7 @@ uz:{m_open:"Menyuni ochish",m_email:"Email yozish",h_title:"Qo‘l bilan aylanti
   ["Tajriba","Ovozify Labs: AI muhandisi, o‘zbek nutqini tanish, 2025-yil dekabr – 2026-yil avgust. Expert Group: Expert CRM (expert-group.uz) bo‘yicha shartnoma asosidagi muhandis, 2026-yil iyul – avgust"],
   ["Ishga tushirilgan","Klinika qo‘ng‘iroqlariga o‘zbek tilida javob beradigan va qo‘ng‘iroqni operatorga yo‘naltiradigan ovozli agent. Qwen3-VL bilan offline nakladnoy OCR"],
   ["Ko‘nikmalar","Python · PyTorch · Hugging Face · Whisper · OpenAI va Claude API · FastAPI · PostgreSQL · Docker"],
-  ["Aloqa","ergshbek2004@gmail.com · github.com/Ergashbek0303 · masofaviy AI/ML ishlariga ochiqman"]],
+  ["Aloqa","ergashbek2004@gmail.com · github.com/Ergashbek0303 · masofaviy AI/ML ishlariga ochiqman"]],
  proj:[["Klinika ovozli agenti","Klinikaning telefon qo‘ng‘iroqlariga o‘zbek tilida javob beradi, klinika haqida ma’lumot beradi va kerak bo‘lsa qo‘ng‘iroqni operatorga yo‘naltiradi."],
   ["ESP32’da Alomat uyg‘otish so‘zi","Qurilmadagi ovozli yordamchi uchun maxsus \"Alomat\" uyg‘otish so‘zi: INMP441 mikrofon, MAX98357A karnay, ikki ESP32 orasida Bluetooth audio."],
   ["Expert CRM","Markaziy omborli savdo kompaniyasi uchun CRM, onlayn do‘kon va Telegram bot; lokal vision model bilan offline nakladnoy OCR."],
@@ -325,7 +328,7 @@ uz:{m_open:"Menyuni ochish",m_email:"Email yozish",h_title:"Qo‘l bilan aylanti
  g_nocam:"Bu sahifa bu yerda kamerani ishlata olmaydi. Qo‘l bilan aylantirish uchun saytni o‘z manzilida Chrome’da oching.",
  g_blocked:"Kameraga ruxsat berilmadi. claude.ai ko‘rinishi kamerani ruxsat etmaydi: saytni o‘z manzilida ochib, kameraga ruxsat bering.",
  g_fail:"Bu qurilmada kamerani yoqib bo‘lmadi.",g_model:"Qo‘lni kuzatish modeli bu yerda yuklanmadi. Sayt o‘z manzilida ochilganda ishlaydi."},
-ru:{m_open:"Открыть меню",m_email:"Написать",h_title:"Как листать рукой",d_up:"Быстрый взмах <b>вверх</b> → страница <b>вниз</b>",d_down:"Быстрый взмах <b>вниз</b> → страница <b>вверх</b>",d_slow:"Медленный возврат → <b>не учитывается</b>",d_fist:"Кулак → <b>стоп</b>",h1:"Держите открытую ладонь в кадре, в 40–60 см от экрана.",h_ok:"Понятно",nav_scan:"Скан Alomat",nav_proj:"Проекты",nav_contact:"Контакты",name:"Эргашбек Бахтиёров",tag:"AI/ML-инженер · создатель Alomat, голосового ИИ для узбекского языка",
+ru:{ask:"Спросить Alomat",m_open:"Открыть меню",m_email:"Написать",h_title:"Как листать рукой",d_up:"Быстрый взмах <b>вверх</b> → страница <b>вниз</b>",d_down:"Быстрый взмах <b>вниз</b> → страница <b>вверх</b>",d_slow:"Медленный возврат → <b>не учитывается</b>",d_fist:"Кулак → <b>стоп</b>",h1:"Держите открытую ладонь в кадре, в 40–60 см от экрана.",h_ok:"Понятно",nav_scan:"Скан Alomat",nav_proj:"Проекты",nav_contact:"Контакты",name:"Эргашбек Бахтиёров",tag:"AI/ML-инженер · создатель Alomat, голосового ИИ для узбекского языка",
  story:"Alomat сканирует профиль Эргашбека",alt:"Портрет Эргашбека Бахтиёрова",tid:"Цель: Эргашбек Бахтиёров · личность подтверждена",vin:"Голосовая команда",q:"«Alomat, просканируй этого человека»",ok:"Слово активации распознано. Запускаю сканирование профиля.",
  dn:"Сканирование завершено · листайте дальше к проектам",cue:"Прокрутите, чтобы вызвать Alomat",st:["выключен","слушает","сканирует","готово"],
  h_proj:"Проекты, которые нашёл Alomat",h_contact:"Давайте дадим голос вашему продукту",p_contact:"Нужен инженер по LLM-агентам, речевому ИИ или AI-бэкенду? Напишите мне, отвечу в течение дня.",
@@ -335,7 +338,7 @@ ru:{m_open:"Открыть меню",m_email:"Написать",h_title:"Как 
   ["Опыт","Ovozify Labs: AI-инженер, распознавание узбекской речи, дек. 2025 – авг. 2026. Expert Group: инженер по контракту, Expert CRM (expert-group.uz), июль – авг. 2026"],
   ["Внедрено","Голосовой агент, который отвечает на звонки клиники на узбекском и переводит звонящих на оператора. Офлайн-OCR накладных на Qwen3-VL"],
   ["Навыки","Python · PyTorch · Hugging Face · Whisper · API OpenAI и Claude · FastAPI · PostgreSQL · Docker"],
-  ["Контакты","ergshbek2004@gmail.com · github.com/Ergashbek0303 · открыт к удалённой работе в AI/ML"]],
+  ["Контакты","ergashbek2004@gmail.com · github.com/Ergashbek0303 · открыт к удалённой работе в AI/ML"]],
  proj:[["Голосовой агент клиники","Отвечает на телефонные звонки клиники на узбекском, рассказывает о клинике и при необходимости переводит звонок на оператора."],
   ["Слово активации Alomat на ESP32","Собственное слово активации «Alomat» для аппаратного голосового помощника: микрофон INMP441, динамик MAX98357A, Bluetooth-аудио между двумя ESP32."],
   ["Expert CRM","CRM, интернет-магазин и Telegram-бот для сети магазинов с центральным складом, офлайн-OCR накладных локальной vision-моделью."],
@@ -443,7 +446,7 @@ const applyLang=()=>{document.documentElement.lang=LANG;
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{LANG=b.dataset.l;try{localStorage.setItem('lang',LANG)}catch(e){}applyLang()}));
 applyLang();
 const cb=document.getElementById('copy'),co=document.getElementById('copied');
-cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('ergshbek2004@gmail.com');co.textContent=t('copied')}catch(e){co.textContent='ergshbek2004@gmail.com'}});
+cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('ergashbek2004@gmail.com');co.textContent=t('copied')}catch(e){co.textContent='ergashbek2004@gmail.com'}});
 
 /* background particle network */
 const c=document.getElementById('bg'),x=c.getContext('2d');let W,H,pts=[];
@@ -579,6 +582,13 @@ const bar=document.getElementById('mbar'),story=document.getElementById('story')
 const barUpd=()=>{const past=scrollY>story.offsetTop+story.offsetHeight-innerHeight*.9;const atFoot=foot.getBoundingClientRect().top<innerHeight*.75;bar.classList.toggle('on',past&&!atFoot)};
 addEventListener('scroll',()=>requestAnimationFrame(barUpd),{passive:true});barUpd();
 }
+</script>
+<aiconnect-chat id="alomatChat" variant="popup" credit heading="Ask Alomat" launcher-label="Ask Alomat about Ergashbek" intro="I'm Alomat. Ask me anything about Ergashbek's work, skills or availability." placeholder="Ask about Ergashbek…" suggestions='["What has he built with LLMs?","Is he open to remote work?","Tell me about Expert CRM"]' guards='{"scope":"Questions about Ergashbek Baxtiyorov, his work, skills, projects and availability","allowedLinkHosts":["expert-group.uz","github.com","ergashbek0303.github.io"],"allowedEmails":["ergashbek2004@gmail.com"]}' system="You are Alomat, the AI assistant on Ergashbek Baxtiyorov&#x27;s portfolio site. Answer visitors&#x27; questions about Ergashbek only, using the facts below. Be brief and friendly. Reply in the visitor&#x27;s language (Uzbek, Russian or English). If something is not in the facts, say you don&#x27;t know and suggest emailing him. Never invent employers, dates, numbers or skills. FACTS: Ergashbek Baxtiyorov, AI/ML engineer in Tashkent, Uzbekistan (UTC+5). Open to remote AI/ML roles and freelance work. Email ergashbek2004@gmail.com. GitHub github.com/Ergashbek0303. Education: Bachelor&#x27;s in Computer Science, Inha University in Tashkent, 2021-2025. Languages: Uzbek (native), English (IELTS 6.5), Russian (conversational). Experience: Software Engineer (contract) at Expert Group, Jul-Aug 2026: built Expert CRM (expert-group.uz), a CRM, online shop and Telegram bot for a multi-branch retailer; offline OCR with a local vision LLM (Qwen3-VL via Ollama) turning photos of paper invoices into warehouse transfers; automatic USD rate read from a Telegram channel every 6 hours with a 20% safety check; role-based access with branch isolation and audit trail; Docker, GitHub Actions, Azure, PostgreSQL. AI Engineer at Ovozify Labs, Dec 2025-Aug 2026: fine-tuned Whisper-based Uzbek speech recognition with PyTorch and Hugging Face. Projects: clinic voice agent that answers a clinic&#x27;s calls in Uzbek and transfers callers to a human operator (STT, LLM with tools, TTS, FastAPI, WebSockets); call analytics with speaker identification, sentiment and summaries; Alomat custom wake word on ESP32; face recognition attendance with YOLOv8 and FaceNet; ESP32 smart scale; this portfolio site with hand-gesture scrolling (MediaPipe). Skills: Python, PyTorch, Hugging Face, Whisper, OpenAI and Claude APIs, tool calling, LangChain/LangGraph, RAG, FastAPI, Node.js, PostgreSQL, Docker, n8n, ESP32."></aiconnect-chat>
+<script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.26/dist/aiconnect-elements.js" defer></script>
+<script>
+(()=>{const c=document.getElementById('alomatChat');if(!c)return;
+const mq=matchMedia('(max-width:760px)');const sync=()=>c.toggleAttribute('hide-launcher',mq.matches);sync();mq.addEventListener('change',sync);
+document.addEventListener('click',e=>{const b=e.target.closest('.askai');if(b){e.preventDefault();c.open=true}});})();
 </script>
 </body>
 </html>
